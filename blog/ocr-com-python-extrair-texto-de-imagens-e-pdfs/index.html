@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR com Python: extrair texto de imagens e PDFs — MarctechJA</title>
+  <meta name="description" content="Ilustração editorial — MarctechJA Milhares de faturas em formato PDF digitalizado, recibos em papel ou digitalizações de contratos físicos continuam a">
+  <meta property="og:title" content="OCR com Python: extrair texto de imagens e PDFs">
+  <meta property="og:description" content="Ilustração editorial — MarctechJA Milhares de faturas em formato PDF digitalizado, recibos em papel ou digitalizações de contratos físicos continuam a">
+  <meta property="og:url" content="https://marcusja777.com/blog/ocr-com-python-extrair-texto-de-imagens-e-pdfs/">
+  <link rel="canonical" href="https://marcusja777.com/blog/ocr-com-python-extrair-texto-de-imagens-e-pdfs/">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261123">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="google-adsense-account" content="ca-pub-3717814491008089">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3717814491008089" crossorigin="anonymous"></script>
+  <meta name="author" content="Marcus">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "OCR com Python: extrair texto de imagens e PDFs",
+  "url": "https://marcusja777.com/blog/ocr-com-python-extrair-texto-de-imagens-e-pdfs/",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "pt-PT",
+  "author": {"@type": "Person", "name": "Marcus", "url": "https://github.com/Jorgeacus"},
+  "publisher": {"@type": "Organization", "name": "MarctechJA", "url": "https://marcusja777.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marcusja777.com/blog/ocr-com-python-extrair-texto-de-imagens-e-pdfs/"}
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/livro/">Livro</a></li>
+        <li><a href="/sobre/">Sobre</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="article-page">
+    <div class="container layout-with-sidebar">
+      <div>
+        <div class="article-header">
+          <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="/blog/">Blog</a> / OCR com Python: extrair texto de imagens e PDFs
+          </div>
+          <h1>OCR com Python: extrair texto de imagens e PDFs</h1>
+          <div class="meta">
+            <span>📅 30 Nov 2026</span>
+            <span>📖 11 min de leitura</span>
+            <span>🏷️ Programadores</span>
+            <span>✍️ Marcus</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <figure class="post-cover"><img src="/assets/images/covers/ocr-com-python-extrair-texto-de-imagens-e-pdfs.svg" alt="OCR com Python: extrair texto de imagens e PDFs" width="1200" height="630" loading="eager"><figcaption>Ilustração editorial — MarctechJA</figcaption></figure>
+
+<p>Milhares de faturas em formato PDF digitalizado, recibos em papel ou digitalizações de contratos físicos continuam a ser acumulados diariamente nas empresas e nos fluxos de trabalho individuais. Processar esta informação de forma manual representa uma enorme perda de tempo e aumenta a probabilidade de erros humanos na introdução de dados. O Reconhecimento Ótico de Caracteres (OCR, do inglês <em>Optical Character Recognition</em>) é a tecnologia que transforma imagens estáticas e documentos não pesquisáveis em texto editável e dados estruturados.</p>
+
+<p>Combinar o poder do Python com o motor de OCR open-source Tesseract permite criar pipelines de automação capazes de ler, extrair e organizar o conteúdo de qualquer documento visual em poucos segundos. Neste artigo, vais aprender a configurar o ambiente de trabalho completo, processar imagens e PDFs complexos, tratar erros de leitura e integrar toda a solução com o Hermes Agent para automatizar os teus processos de gestão documental.</p>
+
+<h2>O que é o OCR e como funciona o ecossistema em Python</h2>
+
+<p>O OCR é uma tecnologia informática que analisa os padrões de luz e sombra numa imagem para reconhecer formas correspondentes a letras, números e símbolos tipográficos. Depois de identificar esses elementos, o software converte a imagem de um caráter no respetivo código digital (como ASCII ou Unicode).</p>
+
+<p>No ecossistema Python, o standard da indústria para tarefas de OCR assentamos no <strong>Tesseract OCR</strong>, um motor de processamento mantido originalmente pela Hewlett-Packard e atualmente desenvolvido pela Google. Para interagir com este motor a partir de scripts Python, utilizamos a biblioteca <code>pytesseract</code>, que serve como ponte entre o código Python e o executável do Tesseract instalado no sistema operativo.</p>
+
+<p>Quando lidamos com ficheiros PDF, existe uma distinção crucial a fazer: PDFs nativos (que contêm texto vetorial selecionável) e PDFs digitalizados (que são na verdade imagens guardadas dentro de um recipiente PDF). Para processar PDFs digitalizados com OCR, utilizamos a biblioteca <code>pdf2image</code>, que converte cada página do documento PDF numa imagem em memória antes de a enviar para o motor de OCR.</p>
+
+<p>Se estás a dar os teus primeiros passos na programação de scripts automatizados, é altamente recomendável rever a nossa introdução ao <a href="/blog/python-para-automacao-por-onde-comecar/">Python para automação</a> para consolidar os conceitos base do ambiente de desenvolvimento.</p>
+
+<h2>Passo 1: Instalação do Tesseract OCR e bibliotecas Python</h2>
+
+<p>Para começar a extrair texto, é necessário instalar primeiro o motor binário do Tesseract no teu sistema operativo e, de seguida, as bibliotecas Python necessárias.</p>
+
+<h3>Instalação do binário do Tesseract</h3>
+
+<p>O motor Tesseract deve ser instalado a nível de sistema para que a biblioteca Python o consiga invocar.</p>
+
+<ul>
+  <li><strong>macOS:</strong> Utiliza o Homebrew para instalar o motor e os pacotes de idioma extra (incluindo o Português).
+<pre><code>brew install tesseract tesseract-lang</code></pre>
+  </li>
+  <li><strong>Ubuntu / Debian:</strong> Instala o pacote base e o suporte para a língua portuguesa via <code>apt</code>.
+<pre><code>sudo apt update
+sudo apt install tesseract-ocr tesseract-ocr-por poppler-utils -y</code></pre>
+  </li>
+  <li><strong>Windows:</strong> Transfere o instalador binário compilado pela UB-Mannheim a partir do repositório oficial do GitHub e certifica-te de selecionar o pacote "Portuguese" durante a instalação. Adiciona o caminho de instalação (ex: <code>C:\Program Files\Tesseract-OCR</code>) às variáveis de ambiente do sistema.</li>
+</ul>
+
+<h3>Instalação dos pacotes Python</h3>
+
+<p>Abre o teu terminal ou ambiente virtual Python e instala as bibliotecas necessárias para manipulação de imagens, conversão de PDFs e extração de dados:</p>
+
+<pre><code>pip install pytesseract pillow pdf2image pandas</code></pre>
+
+<p>Note-se que a biblioteca <code>pdf2image</code> depende do utilitário de sistema <code>poppler</code>. No Linux (conforme o comando acima), o pacote é o <code>poppler-utils</code>. No macOS, podes instalá-lo correndo <code>brew install poppler</code>.</p>
+
+<h2>Passo 2: Extração de texto a partir de imagens (PNG/JPG)</h2>
+
+<p>Com o ambiente devidamente configurado, o primeiro passo prático consiste em ler uma imagem simples contendo texto em português e extrair a sua informação textual.</p>
+
+<p>Cria um ficheiro chamado <code>ocr_imagem.py</code> e adiciona a seguinte implementação funcional:</p>
+
+<pre><code>from PIL import Image
+import pytesseract
+
+def extrair_texto_imagem(caminho_imagem: str, idioma: str = "por") -> str:
+    """
+    Carrega uma imagem a partir do disco e extrai o texto presente
+    utilizando o motor Tesseract OCR.
+    """
+    try:
+        # Abrir a imagem utilizando a biblioteca Pillow
+        imagem = Image.open(caminho_imagem)
+        
+        # Executar a extração de texto
+        texto_extraido = pytesseract.image_to_string(imagem, lang=idioma)
+        
+        return texto_extraido.strip()
+    except Exception as e:
+        print(f"Erro ao processar a imagem {caminho_imagem}: {e}")
+        return ""
+
+if __name__ == "__main__":
+    ficheiro = "fatura_exemplo.png"
+    resultado = extrair_texto_imagem(ficheiro, idioma="por")
+    
+    print("--- Texto Extraído da Imagem ---")
+    print(resultado)
+    print("--------------------------------")</code></pre>
+
+<p><strong>Explicação do código:</strong> A função <code>Image.open()</code> da biblioteca Pillow carrega o ficheiro de imagem em memória. Em seguida, a função <code>pytesseract.image_to_string()</code> recebe esse objeto e o argumento <code>lang="por"</code>. Especificar o idioma correto é fundamental para que o motor utilize os dicionários e padrões morfológicos adequados (como o reconhecimento de carateres acentuados: á, ê, ç, õ).</p>
+
+<h3>Pré-processamento de imagens para otimizar o OCR</h3>
+
+<p>Imagens com ruído de fundo, fraco contraste ou sombras podem fazer com que o OCR falhe ou introduza erros. Converter a imagem para escala de cinzentos ou aplicar uma limiarização (thresholding) melhora significativamente a taxa de precisão.</p>
+
+<pre><code>from PIL import Image, ImageOps
+import pytesseract
+
+def pre_processar_imagem(imagem: Image.Image) -> Image.Image:
+    """
+    Aplica transformações básicas para melhorar o contraste da imagem.
+    """
+    # Converter para escala de cinzentos
+    imagem_cinza = imagem.convert("L")
+    
+    # Aumentar o contraste aumentando os pontos escuros e clareando o fundo
+    imagem_contraste = ImageOps.autocontrast(imagem_cinza)
+    
+    return imagem_contraste
+
+# Exemplo de utilização combinada
+imagem_original = Image.open("recibo_com_ruido.jpg")
+imagem_limpa = pre_processar_imagem(imagem_original)
+texto = pytesseract.image_to_string(imagem_limpa, lang="por")</code></pre>
+
+<h2>Passo 3: Converter e processar documentos PDF com OCR</h2>
+
+<p>Ficheiros PDF provenientes de scanners de escritório consistem habitualmente numa sequência de imagens encadeadas. Para extrair o texto dessas páginas, precisamos de converter cada página do PDF numa imagem individual e processá-la em sequência.</p>
+
+<p>Cria o ficheiro <code>ocr_pdf.py</code> para implementar o processamento multi-página:</p>
+
+<pre><code>import os
+from pdf2image import convert_from_path
+import pytesseract
+
+def extrair_texto_pdf(caminho_pdf: str, idioma: str = "por") -> list[dict]:
+    """
+    Converte um ficheiro PDF em imagens e extrai o texto de cada página.
+    Retorna uma lista de dicionários contendo o número da página e o texto.
+    """
+    if not os.path.exists(caminho_pdf):
+        raise FileNotFoundError(f"O ficheiro {caminho_pdf} não foi encontrado.")
+        
+    print(f"A converter páginas do PDF: {caminho_pdf}...")
+    # Converte todas as páginas do PDF numa lista de imagens PIL
+    paginas = convert_from_path(caminho_pdf, dpi=300)
+    
+    resultados_paginas = []
+    
+    for i, pagina_img in enumerate(paginas):
+        numero_pagina = i + 1
+        print(f"A processar página {numero_pagina} de {len(paginas)}...")
+        
+        # Extração de OCR para a página atual
+        texto = pytesseract.image_to_string(pagina_img, lang=idioma)
+        
+        resultados_paginas.append({
+            "pagina": numero_pagina,
+            "texto": texto.strip()
+        })
+        
+    return resultados_paginas
+
+if __name__ == "__main__":
+    documento = "contrato_digitalizado.pdf"
+    dados_pdf = extrair_texto_pdf(documento, idioma="por")
+    
+    for item in dados_pdf:
+        print(f"\n=== Página {item['pagina']} ===")
+        print(item['texto'][:200] + "...") # Mostra os primeiros 200 carateres</code></pre>
+
+<p><strong>Explicação do código:</strong> O parâmetro <code>dpi=300</code> (pontos por polegada) na função <code>convert_from_path</code> garante que as imagens geradas têm resolução suficiente para uma leitura nítida pelo Tesseract. Resoluções inferiores a 150 DPI degradam acentuadamente a qualidade da extração, enquanto valores superiores a 300 DPI aumentam o tempo de processamento sem ganhos significativos de precisão.</p>
+
+<h2>Passo 4: Estruturar e guardar os dados extraídos em JSON e CSV</h2>
+
+<p>Obter texto bruto numa string raramente é o objetivo final de um pipeline de automação. Na maioria dos casos empresariais, é necessário extrair valores específicos (como datas, números de documento, valores monetários ou NIF) e guardá-los em formatos estruturados como JSON ou CSV.</p>
+
+<p>O exemplo abaixo demonstra como combinar expressões regulares (Regex) com o <code>pandas</code> para processar e estruturar os dados obtidos via OCR:</p>
+
+<pre><code>import re
+import json
+import pandas as pd
+from PIL import Image
+import pytesseract
+
+def extrair_campos_fatura(caminho_imagem: str) -> dict:
+    """
+    Lê uma imagem de fatura e extrai campos chave via expressões regulares.
+    """
+    imagem = Image.open(caminho_imagem)
+    texto = pytesseract.image_to_string(imagem, lang="por")
+    
+    # Expressões regulares simples para extração de padrões comuns
+    padrao_nif = r"(?:NIF|NIPC)[\s:]*([0-9]{9})"
+    padrao_data = r"\b(\d{2}[/-]\d{2}[/-]\d{4})\b"
+    padrao_total = r"(?:TOTAL|Total|Valor Total)[\s:]*([0-9]+[.,][0-9]{2})"
+    
+    nif_match = re.search(padrao_nif, texto)
+    data_match = re.search(padrao_data, texto)
+    total_match = re.search(padrao_total, texto)
+    
+    dados = {
+        "ficheiro": caminho_imagem,
+        "nif": nif_match.group(1) if nif_match else "Não identificado",
+        "data": data_match.group(1) if data_match else "Não identificada",
+        "total": total_match.group(1) if total_match else "0.00",
+        "conteudo_bruto": texto
+    }
+    
+    return dados
+
+# Processar um documento e guardar o resultado em JSON e CSV
+fatura_dados = extrair_campos_fatura("fatura_fornecedor.png")
+
+# Guardar em JSON
+with open("fatura_processada.json", "w", encoding="utf-8") as f:
+    json.dump(fatura_dados, f, ensure_ascii=False, indent=4)
+
+# Guardar em CSV via Pandas
+df = pd.DataFrame([fatura_dados])
+df.to_csv("relatorio_faturas.csv", index=False, encoding="utf-8-sig")
+
+print("Dados processados e guardados com sucesso em JSON e CSV.")</code></pre>
+
+<p>Esta abordagem de automação é fundamental em pipelines financeiros e administrativos. Para aprofundar como integrar esta recolha de dados com sistemas contabilísticos, consulta o nosso guia sobre <a href="/blog/relatorios-financeiros-automaticos-para-micro-e-grandes-empresas-com-python/">relatórios financeiros automáticos com Python</a>.</p>
+
+<h2>Integrar o OCR com o Hermes Agent através de uma Skill personalizada</h2>
+
+<p>O Hermes Agent é uma plataforma avançada para execução de agentes de IA locais e autónomos. Em vez de executar scripts manuais sempre que surge um novo ficheiro, podemos encapsular a nossa lógica de OCR numa <strong>Skill</strong> do Hermes Agent. Desta forma, o agente pode decidir autonomamente quando ler uma imagem ou converter um PDF digitalizado durante uma conversa de trabalho.</p>
+
+<p>Abaixo apresentamos a estrutura canónica da skill em formato <code>SKILL.md</code>, que deve ser colocada na diretoria de skills do teu agente (normalmente em <code>~/.hermes/skills/ocr-extractor/SKILL.md</code>):</p>
+
+<pre><code>---
+name: ocr-extractor
+description: Extrai texto e dados estruturados de imagens e PDFs digitalizados utilizando Tesseract e Python.
+author: MarcTechJA
+version: "1.0"
+platforms:
+  - macos
+  - linux
+  - windows
+metadata:
+  hermes:
+    tags: [ocr, python, pdf, imagens, automacao]
+---
+
+# Extração de Texto via OCR (ocr-extractor)
+
+Esta skill permite ao Hermes Agent ler ficheiros de imagem (PNG, JPG) ou documentos PDF digitalizados e extrair a totalidade do texto presente, devolvendo a informação organizada ao utilizador.
+
+## When to Use
+Utilize esta skill quando o utilizador solicitar a leitura, transcrição ou análise do conteúdo de uma imagem, foto de documento, recibo ou ficheiro PDF digitalizado não pesquisável.
+
+## Instruções
+1. Verificar se o ficheiro de entrada existe no caminho especificado pelo utilizador.
+2. Identificar a extensão do ficheiro (.png, .jpg, .jpeg ou .pdf).
+3. Executar o script Python de suporte passando o caminho do ficheiro e o idioma pretendido (por defeito "por" para Português).
+4. Analisar o texto extraído e devolver um resumo estruturado com os dados principais ou o texto completo transcrito.
+
+## Critérios de conclusão
+- O texto do documento é lido e retornado com sucesso sem erros de sintaxe.
+- O resultado é apresentado de forma clara, indicando eventuais zonas ilegíveis se existirem.</code></pre>
+
+<p>Para aprenderes a construir, testar e publicar outras capacidades personalizadas no teu ecossistema de agentes, explora o nosso artigo detalhado sobre a <a href="/blog/hermes-agent-skills/">criação de skills no Hermes Agent</a>.</p>
+
+<p>Para verificar se a tua nova skill foi corretamente reconhecida pelo Hermes Agent, executa no terminal:</p>
+
+<pre><code>hermes skills list</code></pre>
+
+<p>E para interagir diretamente com o agente ativando a skill de OCR durante uma sessão:</p>
+
+<pre><code>hermes chat -s ocr-extractor</code></pre>
+
+<h2>Limitações comuns do OCR e resolução de problemas</h2>
+
+<p>Apesar da robustez do Tesseract, existem obstáculos práticos durante a leitura automática de documentos no mundo real. Apresentamos abaixo os problemas mais frequentes e as respetivas estratégias de resolução:</p>
+
+<ul>
+  <li><strong>DPI reduzido ou imagens desfocadas:</strong> Se a imagem de entrada tiver uma resolução inferior a 150 DPI, o Tesseract falhará na distinção de carateres semelhantes (como "o" e "c" ou "1" e "l"). <em>Solução:</em> Aplica redimensionamento com interpolação bicúbica via Pillow antes do OCR.</li>
+  <li><strong>Erro <code>TESSDATA_PREFIX</code> não encontrado:</strong> Ocorre quando o Python não consegue localizar os ficheiros de dados de idioma (ficheiros <code>.traineddata</code>). <em>Solução:</em> Define a variável de ambiente no Python apontando para a pasta correta:
+<pre><code>import os
+os.environ["TESSDATA_PREFIX"] = "/usr/share/tesseract-ocr/4.00/tessdata"</code></pre>
+  </li>
+  <li><strong>Documentos com rotação de 90° ou 180°:</strong> Se a digitalização foi efetuada ao contrário, a taxa de sucesso cai para zero. <em>Solução:</em> Utiliza a função de deteção de orientação do próprio Tesseract (OSD - Orientation and Script Detection):
+<pre><code>osd = pytesseract.image_to_osd(imagem)
+# O string devolvido contém o ângulo de rotação necessário (Rotate: 90, 180, etc.)</code></pre>
+  </li>
+  <li><strong>Texto manuscrito:</strong> O Tesseract padrão foi desenhado para texto tipográfico impresso. Para ler apontamentos manuscritos com elevada fiabilidade, é recomendável complementar a pipeline com modelos de visão computacional mais avançados ou integrar a extração com o Hermes Agent a utilizar um modelo de IA multimodal.</li>
+</ul>
+
+<p>Durante a execução de automações que leiam documentos confidenciais ou dados pessoais de clientes, é imperativo garantir conformidade com os regulamentos de proteção de dados. Recomenda-se a leitura das nossas orientações de <a href="/blog/seguranca-e-privacidade-na-automacao-boas-praticas-com-python-e-hermes-agent/">segurança e privacidade na automacao</a> para assegurar o tratamento local e seguro dessas informações.</p>
+
+<h2>Conclusão</h2>
+
+<p>A extração de texto a partir de imagens e PDFs com Python e Tesseract OCR elimina a necessidade de digitação manual e abre caminho para uma gestão documental totalmente automatizada. Ao converter dados não estruturados em ficheiros JSON ou relatórios CSV, a tua organização ganha agilidade e reduz a margem de erro em processos contabilísticos, contratuais e administrativos.</p>
+
+<p>Ao conectar esta infraestrutura ao Hermes Agent através de skills customizadas, passas a dispor de um assistente virtual inteligente capaz de compreender e processar documentos a pedido num ambiente de conversação natural.</p>
+
+<p>Para aprofundar o teu conhecimento sobre a criação de agentes autónomos, arquitetura de automações e gestão de equipas de IA locais, descobre o livro <a href="/livro/">Guia Completo do Hermes Agent</a>, uma referência prática e detalhada para dominar a automação inteligente.</p>
+
+<h2>Fontes e leitura recomendada</h2>
+
+<ul>
+  <li><strong>Documentação Oficial do Tesseract OCR:</strong> <a href="https://github.com/tesseract-ocr/tesseract" target="_blank" rel="noopener">https://github.com/tesseract-ocr/tesseract</a></li>
+  <li><strong>Repositório da biblioteca Pytesseract:</strong> <a href="https://github.com/madmaze/pytesseract" target="_blank" rel="noopener">https://github.com/madmaze/pytesseract</a></li>
+  <li><strong>Documentação Oficial da Linguagem Python:</strong> <a href="https://docs.python.org/3/" target="_blank" rel="noopener">https://docs.python.org/3/</a></li>
+  <li><strong>Documentação do Hermes Agent:</strong> <a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener">https://hermes-agent.nousresearch.com</a></li>
+</ul>
+        </div>
+        <div class="author-box">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div class="author-info">
+            <p class="author-name">Marcus <span>· Autor</span></p>
+            <p class="author-bio">Desenvolvedor independente. Escrevo sobre automação com Python, agentes de IA e ferramentas como o Hermes Agent — com exemplos práticos e foco em resultados reais.</p>
+            <p class="author-links"><a href="/sobre/#autor">Sobre o autor</a> · <a href="https://github.com/Jorgeacus" rel="noopener">GitHub</a> · <a href="mailto:marctechja@gmail.com">Contacto</a></p>
+          </div>
+        </div>
+        <div class="comments-section">
+          <h2>Comentários</h2>
+          <script src="https://giscus.app/client.js"
+                  data-repo="Jorgeacus/marctechja-blog"
+                  data-repo-id="R_kgDOTnRVjw"
+                  data-category="General"
+                  data-category-id="DIC_kwDOTnRVj84DDt4R"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="pt"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+          <noscript>Ativa o JavaScript para veres e deixares comentários.</noscript>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-widget">
+          <h3>📘 Livro do Hermes Agent</h3>
+          <p>10 partes, 42 capítulos. PDF + EPUB.</p>
+          <a href="/livro/" class="btn btn-gold">Saber Mais</a>
+        </div>
+        <div class="sidebar-widget ad-placeholder">Anúncio Google AdSense</div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+          <p>Tecnologia, automação e IA para transformar a produtividade.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/livro/">Livro</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+            <li><a href="/termos/">Termos</a></li>
+            <li><a href="/contactos/">Contactos</a></li>
+            <li><a href="#" id="cookie-settings" onclick="window.MarctechJACookieConsent&&window.MarctechJACookieConsent.show();return false;">Definições de cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:marctechja@gmail.com">marctechja@gmail.com</a></li>
+            <li><a href="https://github.com/Jorgeacus">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MarctechJA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/cookie-consent.js"></script>
+</body>
+</html>
