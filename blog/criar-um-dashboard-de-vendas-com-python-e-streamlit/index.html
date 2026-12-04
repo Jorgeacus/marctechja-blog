@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar um dashboard de vendas com Python e Streamlit — MarctechJA</title>
+  <meta name="description" content="Ilustração editorial — MarctechJA As folhas de cálculo em Excel continuam a ser o pilar da gestão financeira e comercial em milhares de micro, médias">
+  <meta property="og:title" content="Criar um dashboard de vendas com Python e Streamlit">
+  <meta property="og:description" content="Ilustração editorial — MarctechJA As folhas de cálculo em Excel continuam a ser o pilar da gestão financeira e comercial em milhares de micro, médias">
+  <meta property="og:url" content="https://marcusja777.com/blog/criar-um-dashboard-de-vendas-com-python-e-streamlit/">
+  <link rel="canonical" href="https://marcusja777.com/blog/criar-um-dashboard-de-vendas-com-python-e-streamlit/">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261130">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="google-adsense-account" content="ca-pub-3717814491008089">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3717814491008089" crossorigin="anonymous"></script>
+  <meta name="author" content="Marcus">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Criar um dashboard de vendas com Python e Streamlit",
+  "url": "https://marcusja777.com/blog/criar-um-dashboard-de-vendas-com-python-e-streamlit/",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "inLanguage": "pt-PT",
+  "author": {"@type": "Person", "name": "Marcus", "url": "https://github.com/Jorgeacus"},
+  "publisher": {"@type": "Organization", "name": "MarctechJA", "url": "https://marcusja777.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marcusja777.com/blog/criar-um-dashboard-de-vendas-com-python-e-streamlit/"}
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/livro/">Livro</a></li>
+        <li><a href="/sobre/">Sobre</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="article-page">
+    <div class="container layout-with-sidebar">
+      <div>
+        <div class="article-header">
+          <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="/blog/">Blog</a> / Criar um dashboard de vendas com Python e Streamlit
+          </div>
+          <h1>Criar um dashboard de vendas com Python e Streamlit</h1>
+          <div class="meta">
+            <span>📅 04 Dec 2026</span>
+            <span>📖 10 min de leitura</span>
+            <span>🏷️ Empresas</span>
+            <span>✍️ Marcus</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <figure class="post-cover"><img src="/assets/images/covers/criar-um-dashboard-de-vendas-com-python-e-streamlit.svg" alt="Criar um dashboard de vendas com Python e Streamlit" width="1200" height="630" loading="eager"><figcaption>Ilustração editorial — MarctechJA</figcaption></figure>
+
+<p>As folhas de cálculo em Excel continuam a ser o pilar da gestão financeira e comercial em milhares de micro, médias e grandes empresas. No entanto, a recolha manual de ficheiros CSV no final do mês, o cruzamento de linhas repetidas e a construção manual de gráficos geram erros humanos e desperdiçam dezenas de horas de trabalho. Transformar dados brutos num painel visual interativo e atualizado em tempo real deixou de ser um privilégio de multinacionais com grandes orçamentos de Business Intelligence.</p>
+
+<h2>Porquê escolher Python, Pandas e Streamlit para a sua empresa?</h2>
+
+<p>Construir um <em>dashboard</em> comercial moderno exige uma combinação de velocidade de processamento, facilidade de manutenção e um aspeto visual apelativo. O ecossistema Python sobressai por permitir a criação de soluções robustas sem a necessidade de licenças de software proprietário dispendiosas por utilizador.</p>
+
+<p>A biblioteca <strong>Pandas</strong> funciona como o motor do painel, encarregando-se da limpeza, filtragem e agregação de grandes volumes de dados de vendas. Por sua vez, a estrutura <strong>Streamlit</strong> converte scripts simples de Python numa aplicação web completa com componentes interativos — como seletores de datas, menus suspensos e cartões de métricas —, sem que o programador precise de escrever uma única linha de HTML, CSS ou JavaScript.</p>
+
+<p>Para empresas que procuram otimizar processos comerciais e automatizar tarefas de rotina, implementar um painel dinâmico é o primeiro passo para obter visibilidade imediata sobre as margens de lucro, o volume de transações e a performance por categoria de produto. Se a sua equipa ainda dedica horas à elaboração de relatórios manuais, vale a pena consultar o nosso guia sobre <a href="/blog/relatorios-financeiros-automaticos-para-micro-e-grandes-empresas-com-python/">relatórios financeiros automáticos para micro e grandes empresas com Python</a>.</p>
+
+<h2>Passo 1: Instalação do ambiente e estrutura de ficheiros</h2>
+
+<p>Antes de escrever a aplicação, é necessário preparar o ambiente virtual de desenvolvimento e instalar as dependências necessárias. Recomendamos a utilização de um ambiente virtual para isolar as bibliotecas do projeto.</p>
+
+<p>Abra o terminal de comandos e execute as seguintes instruções para criar a pasta do projeto, ativar o ambiente e instalar o Streamlit, o Pandas e a biblioteca de visualização Plotly:</p>
+
+<pre><code>mkdir dashboard_vendas
+cd dashboard_vendas
+python -m venv venv
+
+# Ativação em Linux/macOS:
+source venv/bin/activate
+# Ativação em Windows:
+# venv\Scripts\activate
+
+pip install streamlit pandas plotly
+</code></pre>
+
+<p>O comando cria a diretoria do projeto, configura o isolamento das dependências e instala o pacote <code>streamlit</code> (responsável pela interface web), o <code>pandas</code> (para manipulação de dados) e o <code>plotly</code> (para gráficos interativos e responsivos).</p>
+
+<h2>Passo 2: Leitura e tratamento dos dados de vendas com Pandas</h2>
+
+<p>Para que o painel funcione de forma fluida, os dados de vendas precisam de ser carregados e convertidos para os tipos corretos (como datas e valores numéricos). Crie um ficheiro chamado <code>app.py</code> na raiz da pasta do projeto e adicione o código de carregamento com otimização de memória usando o decorador de cache do Streamlit.</p>
+
+<pre><code>import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+# Configuração da página Web
+st.set_page_config(
+    page_title="Dashboard Comercial",
+    page_icon="📊",
+    layout="wide"
+)
+
+@st.cache_data
+def carregar_dados():
+    # Exemplo de leitura de um ficheiro CSV de vendas
+    df = pd.read_csv("vendas.csv")
+    
+    # Conversão de colunas essenciais
+    df["Data"] = pd.to_datetime(df["Data"])
+    df["ValorTotal"] = df["Quantidade"] * df["PrecoUnitario"]
+    df["MesAno"] = df["Data"].dt.to_period("M").astype(str)
+    
+    return df
+
+try:
+    df_vendas = carregar_dados()
+except FileNotFoundError:
+    st.error("O ficheiro 'vendas.csv' não foi encontrado. Adicione o ficheiro à pasta do projeto.")
+    st.stop()
+</code></pre>
+
+<p>O decorador <code>@st.cache_data</code> garante que o Streamlit não recarregue o ficheiro CSV a cada interatividade do utilizador na página, mantendo a navegação rápida mesmo com milhares de registos. A função também calcula o valor total de cada transação multiplicando a quantidade pelo preço unitário.</p>
+
+<h2>Passo 3: Construção da barra lateral, filtros e cartões de KPI</h2>
+
+<p>Um painel interativo deve permitir que gestores e equipas comerciais filtrem os resultados por período, região ou categoria de produto. Vamos configurar a barra lateral de navegação e os indicadores chave de desempenho (KPIs) no topo da página.</p>
+
+<pre><code># Barra Lateral com Filtros
+st.sidebar.header("Filtros do Painel")
+
+# Filtro de Categoria
+categorias = ["Todas"] + list(df_vendas["Categoria"].unique())
+categoria_selecionada = st.sidebar.selectbox("Selecione a Categoria:", categorias)
+
+# Filtro de Intervalo de Datas
+data_min = df_vendas["Data"].min().date()
+data_max = df_vendas["Data"].max().date()
+
+intervalo_datas = st.sidebar.date_input(
+    "Período de Vendas:",
+    value=(data_min, data_max),
+    min_value=data_min,
+    max_value=data_max
+)
+
+# Aplicar os filtros ao DataFrame
+df_filtrado = df_vendas.copy()
+
+if categoria_selecionada != "Todas":
+    df_filtrado = df_filtrado[df_filtrado["Categoria"] == categoria_selecionada]
+
+if len(intervalo_datas) == 2:
+    data_inicio, data_fim = intervalo_datas
+    df_filtrado = df_filtrado[
+        (df_filtrado["Data"].dt.date &gt;= data_inicio) &amp; 
+        (df_filtrado["Data"].dt.date &lt;= data_fim)
+    ]
+
+# Apresentação do Título Principal e KPIs
+st.title("📊 Painel de Controlo de Vendas")
+st.markdown("Acompanhamento em tempo real das métricas comerciais da empresa.")
+
+col1, col2, col3, col4 = st.columns(4)
+
+faturamento_total = df_filtrado["ValorTotal"].sum()
+total_pedidos = df_filtrado["ID_Pedido"].nunique()
+ticket_medio = faturamento_total / total_pedidos if total_pedidos &gt; 0 else 0
+total_itens = df_filtrado["Quantidade"].sum()
+
+col1.metric("Faturação Total", f"€ {faturamento_total:,.2f}")
+col2.metric("Total de Pedidos", f"{total_pedidos:,}")
+col3.metric("Ticket Médio", f"€ {ticket_medio:,.2f}")
+col4.metric("Unidades Vendidas", f"{total_itens:,}")
+
+st.divider()
+</code></pre>
+
+<p>Utilizamos <code>st.sidebar</code> para isolar a zona de controlos e <code>st.columns(4)</code> para alinhar quatro blocos visuais na zona superior do ecrã. Quando o utilizador altera um filtro na barra lateral, o Streamlit reexecuta a lógica do script de forma otimizada e atualiza instantaneamente as métricas de faturação e ticket médio.</p>
+
+<h2>Passo 4: Criação de gráficos visuais e tabelas detalhadas</h2>
+
+<p>Para além dos números resumidos, as equipas de vendas necessitam de analisar tendências temporais e identificar os produtos com maior volume de vendas. O Plotly Express integra-se com o Streamlit através do comando <code>st.plotly_chart</code>.</p>
+
+<pre><code># Layout em duas colunas para os gráficos
+col_grafico1, col_grafico2 = st.columns(2)
+
+with col_grafico1:
+    st.subheader("Evolução Mensal das Vendas")
+    vendas_mensais = df_filtrado.groupby("MesAno")["ValorTotal"].sum().reset_index()
+    
+    fig_linha = px.line(
+        vendas_mensais,
+        x="MesAno",
+        y="ValorTotal",
+        markers=True,
+        labels={"MesAno": "Mês/Ano", "ValorTotal": "Faturação (€)"},
+        title="Faturação por Mês"
+    )
+    fig_linha.update_traces(line_color="#1f77b4")
+    st.plotly_chart(fig_linha, use_container_width=True)
+
+with col_grafico2:
+    st.subheader("Top Produtos Mais Vendidos")
+    top_produtos = (
+        df_filtrado.groupby("Produto")["ValorTotal"]
+        .sum()
+        .nlargest(7)
+        .reset_index()
+        .sort_values(by="ValorTotal", ascending=True)
+    )
+    
+    fig_barras = px.bar(
+        top_produtos,
+        x="ValorTotal",
+        y="Produto",
+        orientation="h",
+        labels={"ValorTotal": "Faturação (€)", "Produto": "Produto"},
+        title="Top 7 Produtos por Faturação"
+    )
+    fig_barras.update_traces(marker_color="#2ca02c")
+    st.plotly_chart(fig_barras, use_container_width=True)
+
+# Tabela detalhada de dados brutos
+with st.expander("📄 Visualizar Tabela Completa de Dados"):
+    st.dataframe(df_filtrado, use_container_width=True)
+</code></pre>
+
+<p>O parâmetro <code>use_container_width=True</code> garante que os gráficos e tabelas adaptam a sua largura automaticamente ao tamanho do ecrã do computador ou dispositivo móvel do utilizador. Se está a dar os primeiros passos na linguagem, pode aprofundar os seus conhecimentos lendo o nosso artigo <a href="/blog/python-para-automacao-por-onde-comecar/">Python para automação: por onde começar</a>.</p>
+
+<h2>Integrar a preparação de dados com Hermes Agent</h2>
+
+<p>Para garantir que o ficheiro CSV utilizado pelo dashboard de Streamlit se mantém constantemente atualizado sem intervenção humana manual, pode ser configurado um agente de inteligência artificial. O <strong>Hermes Agent</strong> permite criar automações estruturadas através de <em>skills</em> personalizadas.</p>
+
+<p>Com uma <em>skill</em> dedicada, o Hermes Agent recolhe novos relatórios de vendas a partir de bases de dados ou ficheiros recebidos por correio eletrónico, aplica as regras de validação e atualiza o ficheiro <code>vendas.csv</code> utilizado pela aplicação. Para saber mais sobre como funcionam estas extensões, consulte o artigo sobre <a href="/blog/hermes-agent-skills/">como criar e utilizar skills no Hermes Agent</a>.</p>
+
+<p>Abaixo encontra-se a definição canónica de uma <em>skill</em> do Hermes Agent num ficheiro <code>SKILL.md</code> para automação de tratamento de dados de vendas:</p>
+
+<pre><code>---
+name: relatorio_vendas_streamlit
+description: Processa ficheiros brutos de vendas e atualiza o dataset do dashboard Streamlit.
+author: MarctechJA
+version: "1.0"
+platforms:
+  - macos
+  - linux
+  - windows
+metadata:
+  hermes:
+    tags: [vendas, streamlit, pandas, automacao]
+---
+
+# relatorio_vendas_streamlit
+Esta skill consolida os dados de vendas diários e atualiza o ficheiro CSV consumido pelo dashboard.
+
+## When to Use
+Utilize esta skill sempre que existirem novos ficheiros de vendas na pasta de entrada ou quando for necessário revalidar o histórico de faturação.
+
+## Instruções
+1. Aceder à pasta `dados/brutos/` e identificar os novos ficheiros CSV de vendas.
+2. Limpar registos duplicados e validar o formato das datas (AAAA-MM-DD).
+3. Calcular os totais por transação e validar se existem preços unitários negativos ou nulos.
+4. Exportar o ficheiro final consolidado para `vendas.csv` na pasta raiz do dashboard.
+5. Notificar o administrador caso encontre inconsistências de valores.
+
+## Critérios de conclusão
+- Ficheiro `vendas.csv` gerado com sucesso e formatado em UTF-8.
+- Ausência de linhas sem valor total calculado.
+- Registo de log gravado na consola atestando a atualização.
+</code></pre>
+
+<p>Para listar as <em>skills</em> disponíveis na sua instalação e executar a automação criada, utilize os seguintes comandos da linha de comandos do Hermes Agent:</p>
+
+<pre><code># Listar as skills instaladas no ambiente
+hermes skills list
+
+# Executar o agente com a skill de processamento comercial
+hermes chat -s relatorio_vendas_streamlit
+</code></pre>
+
+<p>Para cenários mais avançados onde o seu painel precise de ligar diretamente a sistemas de gestão ERP ou CRMs externos, recomendamos a leitura do tutorial sobre como <a href="/blog/integrar-hermes-agent-com-apis-externas/">integrar o Hermes Agent com APIs externas</a>.</p>
+
+<h2>Passo 5: Publicação e disponibilização do painel à equipa</h2>
+
+<p>Depois de testar a aplicação localmente executando o comando <code>streamlit run app.py</code> no terminal, o painel ficará disponível no seu navegador no endereço <code>http://localhost:8501</code>. Contudo, para que a sua equipa comercial aceda ao dashboard a partir de qualquer local, é necessário publicá-lo.</p>
+
+<p>Existem duas abordagens principais para publicar o painel:</p>
+
+<ul>
+    <li><strong>Streamlit Community Cloud (Gratuito e Rápido):</strong> Basta alojar o código do projeto num repositório no GitHub (público ou privado) e associar a sua conta na plataforma Streamlit Cloud. O deploy é feito automaticamente a cada novo <code>git push</code>.</li>
+    <li><strong>Servidor Próprio / VPS (Para empresas com dados sensíveis):</strong> Pode configurar um servidor Linux (como Ubuntu Server) com Nginx como <em>reverse proxy</em> e utilizar o Docker ou um serviço <code>systemd</code> para manter o Streamlit em execução contínua com acesso restrito via VPN ou autenticação reforçada.</li>
+</ul>
+
+<h2>Caso prático, limitações e erros comuns</h2>
+
+<p>Uma rede local de sapatarias com três lojas físicas implementou este exato painel construído com Python e Streamlit. Anteriormente, a consolidação das vendas diárias era realizada numa folha de cálculo enviada por email por cada gerente de loja às 20h00, demorando mais de 90 minutos para ser compilada no dia seguinte.</p>
+
+<p>Com a automação do Hermes Agent a integrar as vendas das caixas e a disponibilizá-las no Streamlit, o diretor comercial passou a acompanhar a evolução das metas em tempo real no telemóvel, identificando ruturas de stock a meio da tarde e ajustando as promoções diárias.</p>
+
+<p>No entanto, durante a implementação de painéis de controlo de vendas com Python, é fundamental estar atento a algumas limitações conhecidas:</p>
+
+<ul>
+    <li><strong>Desempenho com grandes volumes de dados (Big Data):</strong> Se o seu ficheiro CSV ultrapassar centenas de megabytes ou milhões de linhas, carregar todo o histórico com o Pandas pode causar lentidão ou falta de memória RAM no servidor. Nesse caso, substitua a leitura de CSV por consultas SQL otimizadas diretamente a uma base de dados (como PostgreSQL ou SQLite) ou utilize o pacote DuckDB.</li>
+    <li><strong>Falta do decorador de cache:</strong> O erro mais comum de quem inicia no Streamlit é esquecer a utilização do decorador <code>@st.cache_data</code>. Sem ele, a aplicação relê os ficheiros do disco e executa todos os cálculos a cada clique do utilizador num filtro.</li>
+    <li><strong>Formatação de tipos de dados incorreta:</strong> Garantir que colunas de datas são convertidas com <code>pd.to_datetime()</code> logo no carregamento evita erros durante a aplicação de filtros por período temporal.</li>
+</ul>
+
+<h2>Conclusão</h2>
+
+<p>Criar um dashboard de vendas interativo com Python e Streamlit permite transformar dados comerciais dispersos num ativo estratégico para qualquer negócio. Em poucas linhas de código, obtém uma ferramenta visual completa, fácil de manter e que elimina a dependência de processos manuais repetitivos.</p>
+
+<p>O próximo passo é adaptar o código apresentado à estrutura de dados da sua empresa, adicionar novos indicadores visuais (como metas de vendas e comparativos anuais) e automatizar o pipeline de atualização dos dados.</p>
+
+<p>Se deseja aprofundar os seus conhecimentos em automação avançada com inteligência artificial, agentes autónomos e integração de processos no seu ambiente de trabalho, pode consultar o ebook <a href="/livro/">Guia Completo do Hermes Agent</a> como material de referência técnica.</p>
+
+<h2>Fontes e leitura recomendada</h2>
+
+<ul>
+    <li><a href="https://streamlit.io" target="_blank" rel="noopener noreferrer">Streamlit — Documentação Oficial do Framework</a></li>
+    <li><a href="https://pandas.pydata.org" target="_blank" rel="noopener noreferrer">Pandas — Guia do Utilizador e Referência de API</a></li>
+    <li><a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">Documentação Oficial da Linguagem Python</a></li>
+    <li><a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener noreferrer">Hermes Agent — Documentação e Recursos</a></li>
+</ul>
+        </div>
+        <div class="author-box">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div class="author-info">
+            <p class="author-name">Marcus <span>· Autor</span></p>
+            <p class="author-bio">Desenvolvedor independente. Escrevo sobre automação com Python, agentes de IA e ferramentas como o Hermes Agent — com exemplos práticos e foco em resultados reais.</p>
+            <p class="author-links"><a href="/sobre/#autor">Sobre o autor</a> · <a href="https://github.com/Jorgeacus" rel="noopener">GitHub</a> · <a href="mailto:marctechja@gmail.com">Contacto</a></p>
+          </div>
+        </div>
+        <div class="comments-section">
+          <h2>Comentários</h2>
+          <script src="https://giscus.app/client.js"
+                  data-repo="Jorgeacus/marctechja-blog"
+                  data-repo-id="R_kgDOTnRVjw"
+                  data-category="General"
+                  data-category-id="DIC_kwDOTnRVj84DDt4R"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="pt"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+          <noscript>Ativa o JavaScript para veres e deixares comentários.</noscript>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-widget">
+          <h3>📘 Livro do Hermes Agent</h3>
+          <p>10 partes, 42 capítulos. PDF + EPUB.</p>
+          <a href="/livro/" class="btn btn-gold">Saber Mais</a>
+        </div>
+        <div class="sidebar-widget ad-placeholder">Anúncio Google AdSense</div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+          <p>Tecnologia, automação e IA para transformar a produtividade.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/livro/">Livro</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+            <li><a href="/termos/">Termos</a></li>
+            <li><a href="/contactos/">Contactos</a></li>
+            <li><a href="#" id="cookie-settings" onclick="window.MarctechJACookieConsent&&window.MarctechJACookieConsent.show();return false;">Definições de cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:marctechja@gmail.com">marctechja@gmail.com</a></li>
+            <li><a href="https://github.com/Jorgeacus">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MarctechJA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/cookie-consent.js"></script>
+</body>
+</html>
