@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatizar relatórios em Excel com Python e openpyxl — MarctechJA</title>
+  <meta name="description" content="Ilustração editorial — MarctechJA A gestão manual de ficheiros Excel ao final de cada mês é uma das tarefas mais repetitivas e suscetíveis a erros no">
+  <meta property="og:title" content="Automatizar relatórios em Excel com Python e openpyxl">
+  <meta property="og:description" content="Ilustração editorial — MarctechJA A gestão manual de ficheiros Excel ao final de cada mês é uma das tarefas mais repetitivas e suscetíveis a erros no">
+  <meta property="og:url" content="https://marcusja777.com/blog/automatizar-relatorios-em-excel-com-python-e-openpyxl/">
+  <link rel="canonical" href="https://marcusja777.com/blog/automatizar-relatorios-em-excel-com-python-e-openpyxl/">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261204">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="google-adsense-account" content="ca-pub-3717814491008089">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3717814491008089" crossorigin="anonymous"></script>
+  <meta name="author" content="Marcus">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Automatizar relatórios em Excel com Python e openpyxl",
+  "url": "https://marcusja777.com/blog/automatizar-relatorios-em-excel-com-python-e-openpyxl/",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "pt-PT",
+  "author": {"@type": "Person", "name": "Marcus", "url": "https://github.com/Jorgeacus"},
+  "publisher": {"@type": "Organization", "name": "MarctechJA", "url": "https://marcusja777.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marcusja777.com/blog/automatizar-relatorios-em-excel-com-python-e-openpyxl/"}
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/livro/">Livro</a></li>
+        <li><a href="/sobre/">Sobre</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="article-page">
+    <div class="container layout-with-sidebar">
+      <div>
+        <div class="article-header">
+          <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="/blog/">Blog</a> / Automatizar relatórios em Excel com Python e openpyxl
+          </div>
+          <h1>Automatizar relatórios em Excel com Python e openpyxl</h1>
+          <div class="meta">
+            <span>📅 07 Dec 2026</span>
+            <span>📖 10 min de leitura</span>
+            <span>🏷️ Empresas</span>
+            <span>✍️ Marcus</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <figure class="post-cover"><img src="/assets/images/covers/automatizar-relatorios-em-excel-com-python-e-openpyxl.svg" alt="Automatizar relatórios em Excel com Python e openpyxl" width="1200" height="630" loading="eager"><figcaption>Ilustração editorial — MarctechJA</figcaption></figure>
+
+<p>A gestão manual de ficheiros Excel ao final de cada mês é uma das tarefas mais repetitivas e suscetíveis a erros no ambiente empresarial. Desde a compilação das vendas de várias lojas físicas até ao cálculo de margens de lucro e à formatação de documentos para a gerência, este processo pode consumir dezenas de horas valiosas. A combinação da linguagem Python com a biblioteca <code>openpyxl</code> e a orquestração do <strong>Hermes Agent</strong> permite transformar este trabalho moroso numa rotina totalmente automatizada que corre em poucos segundos, eliminando falhas humanas e garantindo relatórios sempre impecáveis.</p>
+
+<h2>Porquê Automatizar Folhas de Cálculo em Excel?</h2>
+
+<p>Apesar do surgimento de novas ferramentas de business intelligence e dashboards em nuvem, o Microsoft Excel continua a ser a linguagem universal dos negócios. Tanto para uma microempresa com uma única loja de comércio local como para uma grande corporação com dezenas de filiais, o ficheiro <code>.xlsx</code> é o formato padrão para troca de dados financeiros, inventário e desempenho de vendas.</p>
+
+<p>No entanto, o processo manual de abrir múltiplos ficheiros, copiar linhas, aplicar fórmulas de soma, formatar cabeçalhos em negrito e gerar gráficos gera gargalos operacionais significativos. A automação com Python resolve estes problemas oferecendo três grandes vantagens:</p>
+
+<ul>
+  <li><strong>Consistência visual e de dados:</strong> Todos os relatórios seguem exatamente o mesmo padrão de cores, fontes, alinhamentos e estruturas numéricas, independentemente de quem os gera.</li>
+  <li><strong>Velocidade incomparável:</strong> Processar centenas de linhas e gerar relatórios com gráficos dinâmicos leva apenas alguns segundos.</li>
+  <li><strong>Redução drástica de erros:</strong> Elimina o risco de rasurar dados ao copiar e colar ou esquecer de atualizar referências em fórmulas complexas.</li>
+</ul>
+
+<p>Para quem deseja expandir estas capacidades para a área financeira avançada, recomendamos a leitura do artigo sobre <a href="/blog/relatorios-financeiros-automaticos-para-micro-e-grandes-empresas-com-python/">relatórios financeiros automáticos para micro e grandes empresas com Python</a>, que explora integrações com bases de dados contabilísticas. Além disso, se estás a dar os primeiros passos nesta linguagem, consulta o nosso guia <a href="/blog/python-para-automacao-por-onde-comecar/">Python para automação: por onde começar</a>.</p>
+
+<h2>Preparar o Ambiente de Trabalho</h2>
+
+<p>Para criar e manipular ficheiros Excel de forma nativa sem precisar do Microsoft Office instalado no servidor ou computador, utilizamos a biblioteca Python <code>openpyxl</code>. Esta ferramenta permite ler, escrever, alterar estilos, criar fórmulas e inserir gráficos diretamente em ficheiros no formato <code>.xlsx</code>.</p>
+
+<p>Além do Python, instalamos o <strong>Hermes Agent</strong>, que funcionará como o assistente inteligente encarregado de executar a automação por comandos de voz ou texto, validar os dados de entrada e interagir com o utilizador.</p>
+
+<p>Para instalar a biblioteca necessária no Python, executa no terminal:</p>
+
+<pre><code>pip install openpyxl</code></pre>
+
+<p>Para instalar o Hermes Agent no teu sistema operativo (macOS ou Linux), utiliza o comando oficial de instalação:</p>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
+
+<p>Caso tenhas dúvidas sobre o processo de configuração inicial do agente ou queiras instalá-lo noutros sistemas, consulta o nosso tutorial sobre <a href="/blog/hermes-agent-installation/">como instalar e configurar o Hermes Agent</a>.</p>
+
+<h2>Guia Passo a Passo: Automatizar a Geração de Relatórios Mensais</h2>
+
+<p>Vamos estruturar a nossa automação em quatro passos práticos. O objetivo final é construir um script funcional que recebe dados brutos de vendas de várias lojas, os consolida numa folha de cálculo formatada, aplica fórmulas automáticas e gera um gráfico de barras comparativo.</p>
+
+<h3>Passo 1: Instanciar o Ficheiro e Carregar os Dados Brutos</h3>
+
+<p>O primeiro passo consiste em criar uma nova estrutura de trabalho com <code>openpyxl</code> e inserir as informações recolhidas no final do mês. No exemplo abaixo, simulamos o processamento do volume de vendas de quatro lojas diferentes durante um trimestre.</p>
+
+<pre><code>from openpyxl import Workbook
+
+def criar_base_relatorio():
+    # Cria uma nova folha de cálculo em memória
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Vendas Trimestrais"
+
+    # Dados brutos recolhidos (Loja, Janeiras, Fevereiro, Março)
+    dados = [
+        ["Loja / Filial", "Janeiro (€)", "Fevereiro (€)", "Março (€)"],
+        ["Loja Lisboa Centro", 14500.50, 18200.00, 21000.75],
+        ["Loja Porto Boavista", 12100.00, 13500.25, 15800.00],
+        ["Loja Faro Marina", 8900.00, 9400.00, 11200.50],
+        ["Loja Coimbra Baixa", 6700.80, 7100.00, 8500.00],
+    ]
+
+    # Inserir as linhas na folha de cálculo
+    for linha in dados:
+        ws.append(linha)
+
+    return wb, ws
+
+wb, ws = criar_base_relatorio()
+print("Dados brutos inseridos com sucesso!")
+</code></pre>
+
+<p><strong>Explicação do código:</strong> O objeto <code>Workbook()</code> gera um novo ficheiro na memória. O método <code>ws.append()</code> adiciona listas de valores diretamente como novas linhas no fundo da folha de cálculo, mantendo a ordem das colunas intacta.</p>
+
+<h3>Passo 2: Aplicar Estilos, Formatação e Fórmulas em Python</h3>
+
+<p>Um relatório profissional precisa de uma apresentação visual clara: cores nos cabeçalhos para destacar as categorias, formatação de moeda para os valores financeiros e linhas de totais calculadas via fórmulas nativas do Excel.</p>
+
+<pre><code>from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+
+def formatar_folha(ws):
+    # Definir estilos visuais
+    fonte_cabecalho = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
+    preenchimento_cabecalho = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
+    
+    fonte_total = Font(name="Calibri", size=11, bold=True)
+    borda_fina = Side(border_style="thin", color="D9D9D9")
+    borda_dupla = Side(border_style="double", color="000000")
+    
+    caixa_borda = Border(left=borda_fina, right=borda_fina, top=borda_fina, bottom=borda_fina)
+    borda_total_fim = Border(top=borda_fina, bottom=borda_dupla)
+
+    # Formatar Cabeçalho (Linha 1)
+    for celula in ws[1]:
+        celula.font = fonte_cabecalho
+        celula.fill = preenchimento_cabecalho
+        celula.alignment = Alignment(horizontal="center", vertical="center")
+
+    # Inserir linha de Totais com fórmulas nativas do Excel
+    ultima_linha = ws.max_row + 1
+    ws.cell(row=ultima_linha, column=1, value="Total Geral").font = fonte_total
+
+    for col in range(2, 5):
+        letra_col = get_column_letter(col)
+        # Inserção da fórmula SUM nativa do Excel
+        formula = f"=SUM({letra_col}2:{letra_col}{ultima_linha-1})"
+        celula_total = ws.cell(row=ultima_linha, column=col, value=formula)
+        celula_total.font = fonte_total
+        celula_total.border = borda_total_fim
+
+    # Formatar números e ajustar larguras de coluna
+    for row in ws.iter_rows(min_row=2, max_row=ultima_linha, min_col=2, max_col=4):
+        for celula in row:
+            celula.number_format = '"€"#,,##0.00'
+            celula.alignment = Alignment(horizontal="right")
+
+    for col in ws.columns:
+        max_len = max(len(str(celula.value or '')) for celula in col)
+        col_letter = get_column_letter(col[0].column)
+        ws.column_dimensions[col_letter].width = max(max_len + 5, 15)
+
+formatar_folha(ws)
+print("Formatação e fórmulas de total aplicadas!")
+</code></pre>
+
+<p><strong>Explicação do código:</strong> Utilizamos as classes <code>Font</code>, <code>PatternFill</code> e <code>Alignment</code> do módulo <code>openpyxl.styles</code> para personalizar as células. Note-se a utilização de <code>=SUM(B2:B5)</code>: escrevemos a fórmula real do Excel em formato string, o que significa que se o utilizador alterar um valor manualmente na folha mais tarde, o total será recalculado automaticamente pelo Excel.</p>
+
+<h3>Passo 3: Criar e Inserir Gráficos Dinâmicos</h3>
+
+<p>Para facultar uma análise visual imediata à direção da empresa, podemos adicionar um gráfico de barras que compara o desempenho mensal de cada filial diretamente dentro da folha de cálculo.</p>
+
+<pre><code>from openpyxl.chart import BarChart, Reference
+
+def adicionar_grafico(ws):
+    grafico = BarChart()
+    grafico.type = "col"
+    grafico.style = 10
+    grafico.title = "Desempenho Trimestral por Loja"
+    grafico.y_axis.title = "Faturação (€)"
+    grafico.x_axis.title = "Lojas"
+
+    # Definir o intervalo de dados e as categorias (nomes das lojas)
+    dados_ref = Reference(ws, min_col=2, min_row=1, max_col=4, max_row=5)
+    categorias_ref = Reference(ws, min_col=1, min_row=2, max_row=5)
+
+    grafico.add_data(dados_ref, titles_from_data=True)
+    grafico.set_categories(categorias_ref)
+
+    # Posicionar o gráfico na folha de cálculo
+    ws.add_chart(grafico, "F8")
+
+adicionar_grafico(ws)
+wb.save("Relatorio_Vendas_Trimestral.xlsx")
+print("Relatório guardado com gráfico em 'Relatorio_Vendas_Trimestral.xlsx'!")
+</code></pre>
+
+<p><strong>Explicação do código:</strong> O módulo <code>BarChart</code> cria o gráfico de colunas. A classe <code>Reference</code> delimita a área da tabela onde estão guardados os valores numéricos e as etiquetas do eixo X (nomes das lojas). Por fim, o método <code>ws.add_chart()</code> fixa a imagem do gráfico a partir da célula "F8".</p>
+
+<h2>Integrar a Automação no Hermes Agent</h2>
+
+<p>Agora que temos o script em Python a funcionar, o passo seguinte é transformar esta rotina numa <strong>Skill do Hermes Agent</strong>. Desta forma, qualquer pessoa da equipa pode pedir ao agente para gerar o relatório atualizado através de um simples comando interativo, sem ter de executar scripts manualmente na consola.</p>
+
+<p>Cria a estrutura da skill num ficheiro chamado <code>SKILL.md</code> na pasta de skills do Hermes (por exemplo, em <code>~/.hermes/skills/gerar-relatorio-excel/SKILL.md</code>):</p>
+
+<pre><code>---
+name: gerar-relatorio-excel
+description: Compila ficheiros de vendas e gera um relatório em Excel formatado com fórmulas e gráficos.
+author: MarctechJA
+version: "1.0"
+platforms:
+  - macos
+  - linux
+  - windows
+metadata:
+  hermes:
+    tags: [excel, relatorios, automacao, openpyxl]
+---
+
+# gerar-relatorio-excel
+Automação para consolidar dados mensais de lojas e gerar relatórios executivos em Excel.
+
+## When to Use
+Utiliza esta skill no encerramento de cada mês ou trimestre, sempre que for necessário compilar dados brutos de faturação e gerar a folha de cálculo oficial para a gestão.
+
+## Instruções
+1. Localiza os ficheiros CSV ou XLSX de dados brutos na pasta `./dados_vendas/`.
+2. Executa o script Python `gerar_relatorio.py` para processar e consolidar as informações.
+3. Garante que a folha de cálculo resultante contém a formatação visual padrão, as fórmulas de soma na linha final e o gráfico de colunas posicionado na célula F8.
+4. Confirma a criação do ficheiro de saída `Relatorio_Vendas_Trimestral.xlsx` e reporta o resumo dos valores totais ao utilizador.
+
+## Critérios de conclusão
+- O ficheiro `Relatorio_Vendas_Trimestral.xlsx` foi gerado sem erros na raiz do projeto.
+- A linha de totais utiliza a fórmula `=SUM()` do Excel.
+- O gráfico visual reflete os dados exatos de todas as lojas processadas.
+</code></pre>
+
+<p>Para verificar se o Hermes Agent reconheceu a nova skill no teu ambiente, executa no terminal:</p>
+
+<pre><code>hermes skills list</code></pre>
+
+<p>Para acionar a skill através do chat do agente e gerar o relatório automaticamente, utiliza:</p>
+
+<pre><code>hermes chat -s gerar-relatorio-excel</code></pre>
+
+<p>Se pretendes explorar mais detalhes sobre como criar fluxos complexos com agentes autónomos, consulta o nosso guia sobre <a href="/blog/hermes-agent-skills/">como criar e gerir skills no Hermes Agent</a> ou descobre outros casos práticos no artigo sobre <a href="/blog/hermes-agent-automations/">automações empresariais com Hermes Agent</a>.</p>
+
+<h2>Caso Prático: Consolidação Mensal de uma Rede de Lojas</h2>
+
+<p>Imaginemos o cenário real da rede de retalho fictícia <em>NorteModa</em>, composta por 5 lojas físicas espalhadas pelo país. No final de cada mês, cada gerente envia um ficheiro simples com as vendas diárias. O departamento financeiro precisava de cerca de 4 horas por mês para abrir cada ficheiro, aplicar os filtros, copiar para o modelo principal e alinhar os gráficos.</p>
+
+<h3>Resultado Obtido após a Automação</h3>
+
+<p>Com a implementação da skill descrita acima no Hermes Agent, o processo foi reduzido para um único comando. O agente acede à pasta de recolha, lê os dados de cada loja, gera o ficheiro final perfeitamente formatado e publica o resultado em menos de 5 segundos.</p>
+
+<ul>
+  <li><strong>Tempo gasto anteriormente:</strong> 240 minutos/mês.</li>
+  <li><strong>Tempo gasto com automação:</strong> 5 segundos.</li>
+  <li><strong>Taxa de erro de digitação:</strong> Reduzida para 0%.</li>
+</ul>
+
+<h3>Limitações e Erros Comuns a Evitar</h3>
+
+<p>Apesar do poder da biblioteca <code>openpyxl</code>, existem particularidades técnicas que devem ser tidas em conta ao desenhar a automação:</p>
+
+<ul>
+  <li><strong>Cálculo de Fórmulas no Python:</strong> O <code>openpyxl</code> escreve a fórmula (por exemplo, <code>=SUM(B2:B5)</code>), mas não calcula o resultado numérico interno. O valor calculado só estará disponível na célula quando o ficheiro for aberto pela primeira vez no Microsoft Excel ou no LibreOffice. Caso precises de ler o resultado de uma fórmula existente escrita por outra pessoa, deves abrir o ficheiro com o parâmetro <code>data_only=True</code>.</li>
+  <li><strong>Sobregravação de ficheiros abertos:</strong> Se o ficheiro de saída já estiver aberto no Microsoft Excel no computador do utilizador, o Python lançará um erro de permissão (<code>PermissionError</code>) ao tentar guardar. É recomendável fechar o Excel antes de correr o script ou tratar essa exceção no código.</li>
+  <li><strong>Células fundidas (Merged Cells):</strong> Ao ler dados de folhas personalizadas por humanos, células fundidas podem retornar o valor apenas na primeira célula do canto superior esquerdo, registando <code>None</code> em todas as restantes. Garante que os dados brutos de entrada estão em tabelas simples e contínuas.</li>
+</ul>
+
+<h2>Conclusão</h2>
+
+<p>Automatizar a criação e formatação de relatórios em Excel utilizando Python e <code>openpyxl</code> elimina o trabalho braçal e repetitive das rotinas de fecho de mês. A integração deste processo com o <strong>Hermes Agent</strong> eleva a produtividade da equipa a outro nível, permitindo que qualquer colaborador, mesmo sem conhecimentos de programação, consiga gerar relatórios executivos perfeitos através de comandos simples no terminal.</p>
+
+<p>Se pretendes aprofundar a automação de processos empresariais, integração com APIs e criação de equipas completas de agentes de inteligência artificial, consulta também o nosso <a href="/livro/">Guia Completo do Hermes Agent</a>, um recurso prático e detalhado concebido para elevar a eficiência do teu negócio.</p>
+
+<h2>Fontes e Leitura Recomendada</h2>
+
+<ul>
+  <li><strong>Documentação Oficial do openpyxl:</strong> <a href="https://openpyxl.readthedocs.io" target="_blank" rel="noopener noreferrer">openpyxl.readthedocs.io</a></li>
+  <li><strong>Documentação Oficial da Linguagem Python:</strong> <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">docs.python.org/3/</a></li>
+  <li><strong>Documentação e Recursos do Hermes Agent:</strong> <a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener noreferrer">hermes-agent.nousresearch.com</a></li>
+</ul>
+        </div>
+        <div class="author-box">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div class="author-info">
+            <p class="author-name">Marcus <span>· Autor</span></p>
+            <p class="author-bio">Desenvolvedor independente. Escrevo sobre automação com Python, agentes de IA e ferramentas como o Hermes Agent — com exemplos práticos e foco em resultados reais.</p>
+            <p class="author-links"><a href="/sobre/#autor">Sobre o autor</a> · <a href="https://github.com/Jorgeacus" rel="noopener">GitHub</a> · <a href="mailto:marctechja@gmail.com">Contacto</a></p>
+          </div>
+        </div>
+        <div class="comments-section">
+          <h2>Comentários</h2>
+          <script src="https://giscus.app/client.js"
+                  data-repo="Jorgeacus/marctechja-blog"
+                  data-repo-id="R_kgDOTnRVjw"
+                  data-category="General"
+                  data-category-id="DIC_kwDOTnRVj84DDt4R"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="pt"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+          <noscript>Ativa o JavaScript para veres e deixares comentários.</noscript>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-widget">
+          <h3>📘 Livro do Hermes Agent</h3>
+          <p>10 partes, 42 capítulos. PDF + EPUB.</p>
+          <a href="/livro/" class="btn btn-gold">Saber Mais</a>
+        </div>
+        <div class="sidebar-widget ad-placeholder">Anúncio Google AdSense</div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+          <p>Tecnologia, automação e IA para transformar a produtividade.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/livro/">Livro</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+            <li><a href="/termos/">Termos</a></li>
+            <li><a href="/contactos/">Contactos</a></li>
+            <li><a href="#" id="cookie-settings" onclick="window.MarctechJACookieConsent&&window.MarctechJACookieConsent.show();return false;">Definições de cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:marctechja@gmail.com">marctechja@gmail.com</a></li>
+            <li><a href="https://github.com/Jorgeacus">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MarctechJA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/cookie-consent.js"></script>
+</body>
+</html>
