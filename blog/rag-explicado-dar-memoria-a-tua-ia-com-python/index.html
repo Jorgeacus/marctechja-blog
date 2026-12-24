@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG explicado: dar memória à tua IA com Python — MarctechJA</title>
+  <meta name="description" content="Ilustração editorial — MarctechJA Modelos de linguagem avançados possuem uma capacidade impressionante de raciocínio, mas sofrem de um limiar estrutur">
+  <meta property="og:title" content="RAG explicado: dar memória à tua IA com Python">
+  <meta property="og:description" content="Ilustração editorial — MarctechJA Modelos de linguagem avançados possuem uma capacidade impressionante de raciocínio, mas sofrem de um limiar estrutur">
+  <meta property="og:url" content="https://marcusja777.com/blog/rag-explicado-dar-memoria-a-tua-ia-com-python/">
+  <link rel="canonical" href="https://marcusja777.com/blog/rag-explicado-dar-memoria-a-tua-ia-com-python/">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="google-adsense-account" content="ca-pub-3717814491008089">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3717814491008089" crossorigin="anonymous"></script>
+  <meta name="author" content="Marcus">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "RAG explicado: dar memória à tua IA com Python",
+  "url": "https://marcusja777.com/blog/rag-explicado-dar-memoria-a-tua-ia-com-python/",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "pt-PT",
+  "author": {"@type": "Person", "name": "Marcus", "url": "https://github.com/Jorgeacus"},
+  "publisher": {"@type": "Organization", "name": "MarctechJA", "url": "https://marcusja777.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marcusja777.com/blog/rag-explicado-dar-memoria-a-tua-ia-com-python/"}
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/livro/">Livro</a></li>
+        <li><a href="/sobre/">Sobre</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="article-page">
+    <div class="container layout-with-sidebar">
+      <div>
+        <div class="article-header">
+          <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="/blog/">Blog</a> / RAG explicado: dar memória à tua IA com Python
+          </div>
+          <h1>RAG explicado: dar memória à tua IA com Python</h1>
+          <div class="meta">
+            <span>📅 24 Dec 2026</span>
+            <span>📖 10 min de leitura</span>
+            <span>🏷️ Programadores</span>
+            <span>✍️ Marcus</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <figure class="post-cover"><img src="/assets/images/covers/rag-explicado-dar-memoria-a-tua-ia-com-python.svg" alt="RAG explicado: dar memória à tua IA com Python" width="1200" height="630" loading="eager"><figcaption>Ilustração editorial — MarctechJA</figcaption></figure>
+
+<p>Modelos de linguagem avançados possuem uma capacidade impressionante de raciocínio, mas sofrem de um limiar estrutural: não conhecem os ficheiros internos da tua empresa, não acedem a manuais privados e tendem a inventar factos quando confrontados com tópicos dos quais não possuem informação. Fazer o treino de raiz de um modelo ou executar um <em>fine-tuning</em> completo é um processo dispendioso, lento e ineficiente quando a documentação muda frequentemente. É precisamente para resolver esta lacuna que surge a arquitetura <strong>RAG (Retrieval-Augmented Generation)</strong>.</p>
+
+<h2>O que é RAG e por que razão transforma a Inteligência Artificial?</h2>
+
+<p>O RAG, ou <em>Geração Aumentada por Recuperação</em>, é uma técnica que combina a capacidade de resposta dos modelos de linguagem (LLMs) com o acesso em tempo real a uma base de conhecimento externa. Em vez de depender exclusivamente da memória estática com que o modelo foi treinado, o RAG pesquisa documentos relevantes no teu sistema e insere esse conteúdo diretamente na instrução fornecida à IA.</p>
+
+<p>Para compreender o conceito de forma simples, pensa no LLM como um especialista que está a realizar um exame de medicina. Sem RAG, o especialista responde a todas as questões de memória. Se o tema for recente ou relativo a um procedimento interno específico, pode cometer erros ou hesitar. Com RAG, o especialista tem autorização para consultar uma biblioteca atualizada de manuais antes de formular a resposta final. Para aprofundares a forma como estes sistemas tomam decisões, consulta o nosso artigo sobre <a href="/blog/o-que-sao-agentes-de-ia-e-como-funcionam-na-pratica/">o que são agentes de IA e como funcionam na prática</a>.</p>
+
+<p>O fluxo de funcionamento do RAG divide-se em três etapas fundamentais:</p>
+<ul>
+    <li><strong>Recuperação (Retrieval):</strong> Quando o utilizador faz uma pergunta, o sistema procura nos teus documentos os trechos de texto numericamente mais semelhantes à dúvida colocada.</li>
+    <li><strong>Aumento (Augmentation):</strong> Os trechos recuperados são anexados ao prompt do utilizador, criando um contexto factual e delimitado.</li>
+    <li><strong>Geração (Generation):</strong> O modelo de linguagem lê o contexto fornecido e gera uma resposta precisa, baseada estritamente nos teus dados.</li>
+</ul>
+
+<h2>Quando faz sentido implementar RAG na tua infraestrutura?</h2>
+
+<p>Nem todos os projetos requerem uma arquitetura RAG. Se a tua aplicação apenas necessita de traduzir texto, reescrever e-mails ou gerar código genérico, os modelos standard são suficientes. No entanto, o RAG torna-se indispensável nos seguintes cenários:</p>
+
+<ul>
+    <li><strong>Atendimento ao cliente e suporte técnico:</strong> Responder a dúvidas com base em manuais de produtos, políticas de devolução e FAQs internas atualizadas.</li>
+    <li><strong>Análise de documentos jurídicos e financeiros:</strong> Pesquisar cláusulas em centenas de contratos ou extrair dados de relatórios trimestrais sem enviar tudo para o modelo de uma só vez.</li>
+    <li><strong>Bases de conhecimento de equipas de desenvolvimento:</strong> Permitir que programadores consultem documentação interna de APIs e arquitetura de software de forma conversacional. Se estás a dar os primeiros passos nesta área, vale a pena ler o artigo sobre <a href="/blog/python-para-automacao-por-onde-comecar/">Python para automação: por onde começar</a>.</li>
+    <li><strong>Privacidade de dados e conformidade:</strong> Manter a tua informação sensível numa base de dados vetorial local ou controlada, enviando para o LLM apenas os excertos estritamente necessários para responder à pergunta.</li>
+</ul>
+
+<h2>Compreender Embeddings e Espaços Vetoriais</h2>
+
+<p>Para implementar RAG com Python, é essencial compreender o conceito de <strong>embeddings</strong>. Um <em>embedding</em> é uma representação numérica de um texto sob a forma de um vetor (uma lista de números decimais, geralmente com centenas ou milhares de dimensões).</p>
+
+<p>Modelos de <em>embedding</em> transformam frases com significados semelhantes em vetores que ficam próximos no espaço multidimensional. Por exemplo, as frases <em>"Como alterar a minha palavra-passe?"</em> e <em>"Esqueci-me do meu código de acesso"</em> terão vetores muito próximos, mesmo que não partilhem exatamente as mesmas palavras. A proximidade entre estes vetores é calculada utilizando algoritmos matemáticos como a <strong>similaridade de cosseno</strong>.</p>
+
+<h2>Passo a Passo: Construir uma Base de Conhecimento RAG em Python</h2>
+
+<p>Vamos criar uma implementação prática de RAG utilizando Python puro e bibliotecas padrão da ecossistema de dados. Este exemplo demonstra como ler documentos, gerar vetores, procurar os trechos mais relevantes e estruturar o prompt final.</p>
+
+<h3>Passo 1: Instalação das dependências necessárias</h3>
+<p>O primeiro passo consiste em preparar o ambiente de desenvolvimento. Iremos utilizar a biblioteca <code>sentence-transformers</code> para gerar os <em>embeddings</em> e a <code>numpy</code> para realizar os cálculos de similaridade vetorial.</p>
+
+<pre><code>pip install sentence-transformers numpy</code></pre>
+
+<p>Este comando instala o motor necessário para converter texto em coordenadas numéricas e a ferramenta de processamento de matrizes de alta performance.</p>
+
+<h3>Passo 2: Divisão de documentos (*Chunking*)</h3>
+<p>Documentos extensos não devem ser convertidos num único vetor, pois isso dilui o significado de tópicos específicos. A boa prática exige a divisão do texto em blocos menores (*chunks*).</p>
+
+<pre><code>import re
+
+def dividir_texto_em_chunks(texto: str, tamanho_maximo: int = 200) -> list[str]:
+    # Divide o texto em frases com base na pontuação
+    frases = re.split(r'(?<=[.!?]) +', texto)
+    chunks = []
+    chunk_atual = ""
+
+    for frase in frases:
+        if len(chunk_atual) + len(frase) <= tamanho_maximo:
+            chunk_atual += " " + frase if chunk_atual else frase
+        else:
+            if chunk_atual:
+                chunks.append(chunk_atual.strip())
+            chunk_atual = frase
+
+    if chunk_atual:
+        chunks.append(chunk_atual.strip())
+
+    return chunks
+
+# Exemplo de documento interno
+documento_empresa = """
+A política de férias da empresa exige um aviso prévio de 30 dias.
+O pedido de férias deve ser submetido através do portal interno do colaborador.
+O reembolso de despesas de deslocação é efetuado até ao dia 5 do mês seguinte.
+Para solicitar novo equipamento de trabalho, é necessário abrir um pedido no suporte de TI.
+Os colaboradores têm direito a um plafond anual de formação de 40 horas.
+"""
+
+blocos_conhecimento = dividir_texto_em_chunks(documento_empresa)
+print(f"Total de chunks criados: {len(blocos_conhecimento)}")
+</code></pre>
+
+<p>O código acima pega num texto corrido e divide-o em blocos coerentes com um limite aproximado de carateres. Esta granularidade garante que cada vetor represente um conceito claro e focado.</p>
+
+<h3>Passo 3: Geração de embeddings e motor de pesquisa por similaridade</h3>
+<p>Nesta fase, convertemos os blocos de texto em vetores e criamos uma função capaz de encontrar o bloco mais relevante para uma pergunta do utilizador.</p>
+
+<pre><code>import numpy as np
+from sentence_transformers import SentenceTransformer
+
+# Carregar o modelo leve de embeddings
+modelo_vetorial = SentenceTransformer('all-MiniLM-L6-v2')
+
+# Gerar embeddings para todos os blocos de conhecimento
+embeddings_conhecimento = modelo_vetorial.encode(blocos_conhecimento)
+
+def calcular_similaridade_cosseno(vetor_a, vetor_b):
+    dot_product = np.dot(vetor_a, vetor_b)
+    norm_a = np.linalg.norm(vetor_a)
+    norm_b = np.linalg.norm(vetor_b)
+    return dot_product / (norm_a * norm_b)
+
+def procurar_contexto_relevante(pergunta: str, top_k: int = 2) -> list[str]:
+    vetor_pergunta = modelo_vetorial.encode([pergunta])[0]
+    pontuacoes = []
+
+    for idx, vetor_doc in enumerate(embeddings_conhecimento):
+        similaridade = calcular_similaridade_cosseno(vetor_pergunta, vetor_doc)
+        pontuacoes.append((similaridade, blocos_conhecimento[idx]))
+
+    # Ordenar pelos blocos mais semelhantes (maior pontuação)
+    pontuacoes.sort(key=lambda x: x[0], reverse=True)
+    return [texto for _, texto in pontuacoes[:top_k]]
+
+# Teste de pesquisa
+pergunta_testada = "Como posso pedir o reembolso dos transportes?"
+contexto_encontrado = procurar_contexto_relevante(pergunta_testada, top_k=1)
+
+print("Pergunta:", pergunta_testada)
+print("Contexto Recuperado:", contexto_encontrado[0])
+</code></pre>
+
+<p>O script converte a dúvida do utilizador num vetor temporário, calcula o ângulo entre esse vetor e os vetores armazenados na memória, e devolve o texto com a pontuação de similaridade mais alta. Repara que a pergunta fala em "transportes" e o documento recuperado contém "deslocação", provando a capacidade da pesquisa semântica.</p>
+
+<h3>Passo 4: Montagem do prompt aumentado para o LLM</h3>
+<p>Com o contexto relevante recuperado, construímos a instrução final que será enviada ao modelo de linguagem.</p>
+
+<pre><code>def gerar_prompt_rag(pergunta: str, contextos: list[str]) -> str:
+    texto_contexto = "\n--- CONTEXTO RELEVANTE ---\n" + "\n".join(contextos)
+    
+    prompt = f"""Responde à pergunta do utilizador com base EXCLUSIVAMENTE no contexto fornecido abaixo.
+Se a resposta não estiver presente no contexto, responde claramente: "Não me é possível responder com base na informação disponível."
+
+{texto_contexto}
+
+--- PERGUNTA DO UTILIZADOR ---
+{pergunta}
+"""
+    return prompt
+
+prompt_final = gerar_prompt_rag(pergunta_testada, contexto_encontrado)
+print("\n=== PROMPT FINAL PRONTO PARA ENVIO AO LLM ===")
+print(prompt_final)
+</code></pre>
+
+<p>Ao estruturar a instrução desta forma, forçamos o modelo de linguagem a atuar como um motor de síntese estrito, anulando a margem para alucinações e garantindo que as respostas sejam 100% fiéis à tua base de conhecimento.</p>
+
+<h2>Integrar RAG com o Hermes Agent através de uma Skill Personalizada</h2>
+
+<p>O <strong>Hermes Agent</strong> permite estender os seus recursos nativos através do desenvolvimento de <em>skills</em> modulares. Em vez de escreveres scripts isolados, podes empacotar o teu pipeline RAG numa skill reutilizável que o agente pode invocar autonomamente sempre que precisar de consultar a tua documentação.</p>
+
+<p>Para saber mais sobre a arquitetura de módulos do agente, explora o nosso artigo sobre <a href="/blog/hermes-agent-skills/">criação e gestão de skills no Hermes Agent</a>. A segurança das tuas credenciais e dados durante a execução deve ser mantida segundo as melhores práticas descritas em <a href="/blog/seguranca-e-privacidade-na-automacao-boas-praticas-com-python-e-hermes-agent/">segurança e privacidade na automação</a>.</p>
+
+<p>Abaixo encontras o ficheiro canónico <code>SKILL.md</code> para integrar uma base de conhecimento RAG no Hermes Agent:</p>
+
+<pre><code>---
+name: rag_knowledge_base
+description: Consulta a base de conhecimento interna da empresa utilizando embeddings em Python para responder a questões técnicas e operacionais.
+author: MarctechJA
+version: "1.0"
+platforms:
+  - macos
+  - linux
+  - windows
+metadata:
+  hermes:
+    tags: [rag, python, embeddings, conhecimento]
+---
+
+# rag_knowledge_base
+
+Skill concebida para efetuar pesquisas semânticas em ficheiros de documentação local e fornecer contextos verificados ao Hermes Agent.
+
+## When to Use
+Utiliza esta skill quando o utilizador fizer perguntas sobre:
+- Políticas internas da empresa, férias ou reembolso de despesas.
+- Procedimentos operacionais standard e Manuais de TI.
+- Informações privadas que não estão disponíveis publicamente na Internet.
+
+## Instruções
+1. Executa o script de pesquisa semântica em Python localizado em `scripts/rag_search.py`, passando a questão do utilizador como parâmetro.
+2. Recupera os 3 trechos de contexto com maior índice de similaridade semântica.
+3. Analisa os dados retornados pelo script.
+4. Constrói uma resposta clara, citando expressamente os trechos de documento utilizados como fonte.
+5. Caso o script não devolva resultados relevantes (similaridade inferior a 0.5), informa o utilizador de que a documentação atual não contém essa resposta.
+
+## Critérios de conclusão
+- A resposta final fundamenta-se estritamente na informação recuperada.
+- Nenhuma informação foi inventada ou extrapolada fora do contexto fornecido.
+- A resposta é apresentada em português claro e bem formatado.
+</code></pre>
+
+<p>Para listar e verificar as tuas skills no Hermes Agent, podes utilizar a interface de linha de comandos:</p>
+
+<pre><code>hermes skills list</code></pre>
+
+<p>Para interagir diretamente com a skill recém-criada no terminal, utiliza o comando de chat interativo indicando a skill correspondente:</p>
+
+<pre><code>hermes chat -s rag_knowledge_base</code></pre>
+
+<h2>Caso Prático: Consulta de Procedimentos Internos e Limitações Realistas</h2>
+
+<p>Imagina um cenário corporativo onde uma empresa de software possui mais de 500 páginas de Manuais de Procedimentos Operacionais (SOPs). Um colaborador coloca a seguinte questão ao agente:</p>
+
+<p><em>"Qual é o procedimento de emergência se o servidor base de dados principal falhar fora do horário de expediente?"</em></p>
+
+<h3>Resultado Esperado do Sistema</h3>
+<ol>
+    <li>O pipeline RAG converte a pergunta num vetor multidimensional.</li>
+    <li>O motor de busca local varre os vetores do manual e localiza o bloco relativo a "Protocolo de Desastres de TI - Secção 4.2".</li>
+    <li>O contexto extraído é injetado no prompt.</li>
+    <li>O Hermes Agent responde instantaneamente: <em>"De acordo com o Protocolo de Desastres (Secção 4.2), em caso de falha fora do expediente deves: 1. Contactar o engenheiro de piquete via PagerDuty; 2. Executar o script de failover `bash /ops/failover.sh`; 3. Notificar a direção no canal #incidentes-ti."</em></li>
+</ol>
+
+<h3>Limitações e Erros Comuns no RAG</h3>
+<p>Embora o RAG seja uma solução robusta, é crucial estar ciente das suas limitações técnicas:</p>
+
+<ul>
+    <li><strong>Corte indevido de contexto (*Bad Chunking*):</strong> Se um parágrafo for cortado exatamente no meio de uma frase crítica, a informação pode perder o sentido ou levar o modelo a conclusões erradas.</li>
+    <li><strong>Latência no cálculo de embeddings:</strong> Bases de dados com milhões de documentos exigem a utilização de bases de dados vetoriais dedicadas (como ChromaDB, Qdrant ou FAISS) em vez de matrizes NumPy simples na memória RAM.</li>
+    <li><strong>Desatualização do índice vetorial:</strong> Se os ficheiros de texto originais forem editados mas os vetores não forem regenerados, a IA continuará a responder com base na informação antiga.</li>
+</ul>
+
+<h2>Conclusão e Próximos Passos</h2>
+
+<p>Implementar a arquitetura RAG é o método mais prático e seguro para transformar uma Inteligência Artificial genérica num assistente especializado com conhecimento profundo do teu negócio. Ao combinar a flexibilidade do Python para processamento de embeddings com a capacidade de execução autónoma do Hermes Agent, consegues criar ecossistemas de automação rápidos, precisos e livres de alucinações.</p>
+
+<p>O próximo passo lógico para evoluir o teu sistema consiste em expandir a recolha de documentos para formatos adicionais (como PDFs e folhas de cálculo) e configurar atualizações automáticas da tua base de vetores sempre que um novo documento for adicionado ao sistema.</p>
+
+<hr>
+
+<h2>Fontes e leitura recomendada</h2>
+<ul>
+    <li><a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">Documentação Oficial da Linguagem Python</a></li>
+    <li><a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener noreferrer">Documentação Oficial do Hermes Agent</a></li>
+    <li><a href="https://www.sbert.net" target="_blank" rel="noopener noreferrer">Documentação do Framework Sentence-Transformers</a></li>
+    <li><a href="https://numpy.org/doc/" target="_blank" rel="noopener noreferrer">Manual de Referência da Biblioteca NumPy</a></li>
+</ul>
+
+<hr>
+
+<p>Se pretendes aprofundar o teu conhecimento sobre a criação de agentes inteligentes, arquitetura de automações avançadas e integração completa com múltiplos fornecedores de modelos, consulta o <a href="/livro/">Guia Completo do Hermes Agent</a>, um recurso detalhado elaborado para guiar a tua aprendizagem do nível inicial até à produção.</p>
+        </div>
+        <div class="author-box">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div class="author-info">
+            <p class="author-name">Marcus <span>· Autor</span></p>
+            <p class="author-bio">Desenvolvedor independente. Escrevo sobre automação com Python, agentes de IA e ferramentas como o Hermes Agent — com exemplos práticos e foco em resultados reais.</p>
+            <p class="author-links"><a href="/sobre/#autor">Sobre o autor</a> · <a href="https://github.com/Jorgeacus" rel="noopener">GitHub</a> · <a href="mailto:marctechja@gmail.com">Contacto</a></p>
+          </div>
+        </div>
+        <div class="comments-section">
+          <h2>Comentários</h2>
+          <script src="https://giscus.app/client.js"
+                  data-repo="Jorgeacus/marctechja-blog"
+                  data-repo-id="R_kgDOTnRVjw"
+                  data-category="General"
+                  data-category-id="DIC_kwDOTnRVj84DDt4R"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="pt"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+          <noscript>Ativa o JavaScript para veres e deixares comentários.</noscript>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-widget">
+          <h3>📘 Livro do Hermes Agent</h3>
+          <p>10 partes, 42 capítulos. PDF + EPUB.</p>
+          <a href="/livro/" class="btn btn-gold">Saber Mais</a>
+        </div>
+        <div class="sidebar-widget ad-placeholder">Anúncio Google AdSense</div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+          <p>Tecnologia, automação e IA para transformar a produtividade.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/livro/">Livro</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+            <li><a href="/termos/">Termos</a></li>
+            <li><a href="/contactos/">Contactos</a></li>
+            <li><a href="#" id="cookie-settings" onclick="window.MarctechJACookieConsent&&window.MarctechJACookieConsent.show();return false;">Definições de cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:marctechja@gmail.com">marctechja@gmail.com</a></li>
+            <li><a href="https://github.com/Jorgeacus">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MarctechJA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/cookie-consent.js"></script>
+</body>
+</html>
