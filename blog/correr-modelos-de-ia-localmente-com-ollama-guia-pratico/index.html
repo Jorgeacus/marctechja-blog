@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correr modelos de IA localmente com Ollama: guia prático — MarctechJA</title>
+  <meta name="description" content="Ilustração editorial — MarctechJA Processar dados confidenciais através de APIs na cloud nem sempre é viável para empresas ou criadores que valorizam">
+  <meta property="og:title" content="Correr modelos de IA localmente com Ollama: guia prático">
+  <meta property="og:description" content="Ilustração editorial — MarctechJA Processar dados confidenciais através de APIs na cloud nem sempre é viável para empresas ou criadores que valorizam">
+  <meta property="og:url" content="https://marcusja777.com/blog/correr-modelos-de-ia-localmente-com-ollama-guia-pratico/">
+  <link rel="canonical" href="https://marcusja777.com/blog/correr-modelos-de-ia-localmente-com-ollama-guia-pratico/">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261224">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="google-adsense-account" content="ca-pub-3717814491008089">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3717814491008089" crossorigin="anonymous"></script>
+  <meta name="author" content="Marcus">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Correr modelos de IA localmente com Ollama: guia prático",
+  "url": "https://marcusja777.com/blog/correr-modelos-de-ia-localmente-com-ollama-guia-pratico/",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "pt-PT",
+  "author": {"@type": "Person", "name": "Marcus", "url": "https://github.com/Jorgeacus"},
+  "publisher": {"@type": "Organization", "name": "MarctechJA", "url": "https://marcusja777.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marcusja777.com/blog/correr-modelos-de-ia-localmente-com-ollama-guia-pratico/"}
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/livro/">Livro</a></li>
+        <li><a href="/sobre/">Sobre</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="article-page">
+    <div class="container layout-with-sidebar">
+      <div>
+        <div class="article-header">
+          <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="/blog/">Blog</a> / Correr modelos de IA localmente com Ollama: guia prático
+          </div>
+          <h1>Correr modelos de IA localmente com Ollama: guia prático</h1>
+          <div class="meta">
+            <span>📅 28 Dec 2026</span>
+            <span>📖 9 min de leitura</span>
+            <span>🏷️ Programadores</span>
+            <span>✍️ Marcus</span>
+          </div>
+        </div>
+        <div class="article-content">
+          <figure class="post-cover"><img src="/assets/images/covers/correr-modelos-de-ia-localmente-com-ollama-guia-pratico.svg" alt="Correr modelos de IA localmente com Ollama: guia prático" width="1200" height="630" loading="eager"><figcaption>Ilustração editorial — MarctechJA</figcaption></figure>
+
+<p>Processar dados confidenciais através de APIs na cloud nem sempre é viável para empresas ou criadores que valorizam a privacidade absoluta. Correr modelos de Inteligência Artificial diretamente no próprio computador elimina custos por token, garante operação totalmente offline e assegura controlo absoluto sobre a informação processada. A combinação de ferramentas open-source modernas permite transformar uma máquina pessoal num servidor privado de IA de elevado rendimento.</p>
+
+<h2>O que é o Ollama e por que deves correr IA localmente?</h2>
+
+<p>O Ollama é uma plataforma open-source concebida para simplificar a execução, gestão e disponibilização de grandes modelos de linguagem (LLMs) diretamente no hardware local. Inspirado na simplicidade do Docker, o Ollama empacota os pesos dos modelos, as configurações e as dependências num único formato executável (os chamados <em>Modelfiles</em>).</p>
+
+<p>Ao contrário dos serviços assentes na cloud — que cobram por cada milhar de tokens enviados e recebidos —, a execução local não gera quaisquer custos operacionais recorrentes após o investimento no hardware. Além disso, a privacidade torna-se estrutural: os teus ficheiros, prompts e dados de negócio nunca saem da memória RAM ou VRAM do teu sistema.</p>
+
+<p>Se queres perceber melhor como estes componentes se enquadram num ecossistema de agentes autónomos, consulta o nosso guia sobre <a href="/blog/o-que-sao-agentes-de-ia-e-como-funcionam-na-pratica/">o que são agentes de IA e como funcionam na prática</a>. Com o Ollama, ganhas um motor de inferência privado compatível com dezenas de modelos abertos como Llama 3, Phi-4, Mistral e Qwen.</p>
+
+<h2>Hardware necessário: escolhe o modelo adequado ao teu computador</h2>
+
+<p>A capacidade de correr modelos locais depende diretamente da quantidade de memória unificada (no caso de computadores Apple Silicon) ou da memória VRAM da placa gráfica dedicada (NVIDIA/AMD) instalada no sistema. A RAM do sistema também pode ser utilizada, embora com um desempenho substancialmente menor em comparação com GPUs dedicadas.</p>
+
+<p>Os modelos de IA passam por um processo chamado <strong>quantização</strong> (normalmente em 4 bits ou 8 bits), que reduz o tamanho do ficheiro sem perda significativa de precisão lógica. Abaixo encontras uma matriz orientadora para a escolha do modelo ideal:</p>
+
+<ul>
+  <li><strong>8 GB de RAM / VRAM:</strong> Modelos pequenos de 1B a 3B parâmetros. Exemplos: Llama 3.2 (1B/3B), Phi-4-mini (3.8B), Qwen 2.5 (3B). Ideais para tarefas simples de classificação, extração de texto e resumos curtos.</li>
+  <li><strong>16 GB de RAM / VRAM:</strong> Modelos médios de 7B a 8B parâmetros. Exemplos: Llama 3.1 (8B), Mistral (7B), Gemma 2 (9B). O ponto de equilíbrio perfeito para código, redação de textos complexos e automações locais.</li>
+  <li><strong>32 GB a 64 GB de RAM / VRAM:</strong> Modelos avançados de 14B a 32B parâmetros. Exemplos: Qwen 2.5 (14B/32B), Command-R (35B). Capacidade de raciocínio lógico elevado e compreensão profunda de contexto.</li>
+  <li><strong>Mais de 64 GB de VRAM:</strong> Modelos de 70B parâmetros (como Llama 3.3 70B quantizado). Desempenho próximo de APIs comerciais de topo.</li>
+</ul>
+
+<h2>Guia Passo a Passo de Configuração</h2>
+
+<h3>Passo 1: Instalar o Ollama</h3>
+
+<p>A instalação do Ollama é direta e automatizada para a maioria dos sistemas operativos. No macOS e Windows, basta descarregar o instalador gráfico oficial. No Linux, a instalação é efetuada num único comando via terminal.</p>
+
+<p>Em sistemas Linux ou macOS (via terminal), executa o seguinte comando:</p>
+
+<pre><code>curl -fsSL https://ollama.ai/install.sh | bash</code></pre>
+
+<p>Este script descarrega a versão mais recente do binário do Ollama, configura o serviço em segundo plano (daemon) e adiciona o comando <code>ollama</code> ao teu <em>PATH</em> do sistema.</p>
+
+<h3>Passo 2: Descarregar e testar o teu primeiro modelo</h3>
+
+<p>Após a instalação, podes descarregar e iniciar uma sessão de chat interativo diretamente na linha de comandos. Vamos utilizar o modelo <code>llama3.1:8b</code> como referência de uso geral.</p>
+
+<p>Executa o comando no teu terminal:</p>
+
+<pre><code>ollama run llama3.1:8b</code></pre>
+
+<p>O Ollama irá verificar se o modelo existe localmente. Caso contrário, irá descarregar os ficheiros necessários (cerca de 4.7 GB). Assim que a descarga terminar, surge um terminal interativo onde podes fazer perguntas e testar a velocidade de resposta do teu hardware.</p>
+
+<p>Para sair do chat interativo no terminal, basta digitar <code>/bye</code> e pressionar Enter.</p>
+
+<h3>Passo 3: Verificar a API local do Ollama</h3>
+
+<p>O Ollama não funciona apenas como uma ferramenta de terminal; ele inicia automaticamente um servidor HTTP local na porta <code>11434</code>. Esta API REST permite integrar o motor de IA com scripts Python, agentes autónomos e interfaces de utilizador.</p>
+
+<p>Podes testar a API enviando um pedido HTTP via `curl`:</p>
+
+<pre><code>curl http://localhost:11434/api/generate -d '{
+  "model": "llama3.1:8b",
+  "prompt": "Explica em duas frases o que é a computação local.",
+  "stream": false
+}'</code></pre>
+
+<p>O parâmetro <code>"stream": false</code> garante que a resposta é entregue num único objeto JSON completo, contendo o texto gerado na chave <code>response</code>, além de métricas detalhadas sobre o tempo de inferência e a contagem de tokens por segundo.</p>
+
+<h3>Passo 4: Integrar o Ollama com Python sem custos de cloud</h3>
+
+<p>Para automatizar tarefas recorrentes, a forma mais eficiente é comunicar com a API do Ollama utilizando Python. Podes utilizar a biblioteca oficial `ollama` ou a biblioteca genérica `requests` para interagir com o endpoint local.</p>
+
+<p>Se estás a dar os primeiros passos nesta linguagem, lê a nossa introdução sobre <a href="/blog/python-para-automacao-por-onde-comecar/">Python para automação: por onde começar</a>.</p>
+
+<p>Primeiro, instala a biblioteca cliente do Ollama via terminal:</p>
+
+<pre><code>pip install ollama</code></pre>
+
+<p>Em seguida, cria um ficheiro chamado <code>analisador_local.py</code> com o seguinte código funcional:</p>
+
+<pre><code>import ollama
+
+def analisar_texto(texto_entrada: str) -> str:
+    """Envia um texto para o modelo local via Ollama e devolve a resposta."""
+    prompt_sistema = (
+        "És um assistente especializado em análise documental. "
+        "Resume o texto fornecido em pontos chave com linguagem clara."
+    )
+    
+    try:
+        resposta = ollama.chat(
+            model="llama3.1:8b",
+            messages=[
+                {"role": "system", "content": prompt_sistema},
+                {"role": "user", "content": texto_entrada}
+            ]
+        )
+        return resposta["message"]["content"]
+    except Exception as e:
+        return f"Erro ao comunicar com o Ollama: {str(e)}"
+
+if __name__ == "__main__":
+    documento = """
+    A implementação de modelos locais de Inteligência Artificial garante que dados 
+    sensíveis de clientes não sejam transmitidos para servidores de terceiros. 
+    Adicionalmente, reduz os custos de infraestrutura em tarefas de grande volume, 
+    eliminando a dependência de subscrições e quotas de APIs de cloud.
+    """
+    
+    resultado = analisar_texto(documento)
+    print("--- RESUMO GERADO LOCALMENTE ---")
+    print(resultado)</code></pre>
+
+<p>Este script liga-se ao processo local do Ollama, passa a mensagem do sistema juntamente com o documento a analisar e recebe o texto gerado sem qualquer tráfego para a internet. Para garantir que as tuas automações cumprem os mais elevados padrões de conformidade, consulta o nosso artigo sobre <a href="/blog/seguranca-e-privacidade-na-automacao-boas-praticas-com-python-e-hermes-agent/">segurança e privacidade na automação com Python e Hermes Agent</a>.</p>
+
+<h3>Passo 5: Conectar o Ollama ao Hermes Agent</h3>
+
+<p>O Hermes Agent pode utilizar o Ollama como provider local ou executar skills desenhadas especificamente para interagir com o motor local. Para que o Hermes utilize o teu modelo Ollama local, basta criar uma skill declarativa no formato standard <code>SKILL.md</code>.</p>
+
+<p>Cria a pasta e o ficheiro da skill no teu diretório de utilizador:</p>
+
+<pre><code>mkdir -p ~/.hermes/skills/analisador-ollama</code></pre>
+
+<p>Dentro dessa pasta, cria o ficheiro <code>SKILL.md</code> com o seguinte conteúdo exato:</p>
+
+<pre><code>---
+name: analisador_ollama
+description: Processa e resume ficheiros de texto locais através do Ollama sem enviar dados para a cloud.
+author: MarcTechJA
+version: "1.0"
+platforms:
+  - macos
+  - linux
+  - windows
+metadata:
+  hermes:
+    tags: [ollama, local-ai, privacidade]
+---
+
+# analisador_ollama
+Skill para integração entre o Hermes Agent e a API local do Ollama.
+
+## When to Use
+Utiliza esta skill sempre que o utilizador solicitar a análise, resumo ou extração de dados de ficheiros locais com garantia total de privacidade offline.
+
+## Instruções
+1. Confirma que o serviço do Ollama está a correr no endereço http://localhost:11434.
+2. Identifica o ficheiro de texto indicado pelo utilizador.
+3. Lê o conteúdo do ficheiro local.
+4. Envia o conteúdo para o endpoint da API do Ollama (http://localhost:11434/api/generate) usando o modelo `llama3.1:8b`.
+5. Apresenta o resultado estruturado ao utilizador no terminal.
+
+## Critérios de conclusão
+- O ficheiro foi processado e analisado na totalidade.
+- A resposta foi gerada exclusivamente pelo modelo local.
+- Nenhum dado foi transmitido para APIs externas na cloud.</code></pre>
+
+<p>Para aprenderes mais sobre o processo de instalação do Hermes Agent, lê o nosso artigo dedicado à <a href="/blog/hermes-agent-installation/">instalação e configuração inicial do Hermes Agent</a>.</p>
+
+<p>Para instalares o Hermes Agent no teu sistema, podes utilizar os scripts oficiais:</p>
+
+<p>Em macOS e Linux:</p>
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
+
+<p>Em Windows (PowerShell):</p>
+<pre><code>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre>
+
+<p>Após criar a skill, podes listar as skills disponíveis no Hermes Agent com o comando:</p>
+
+<pre><code>hermes skills list</code></pre>
+
+<p>E podes executar a sessão interativa associada a esta skill específica correndo:</p>
+
+<pre><code>hermes chat -s analisador_ollama</code></pre>
+
+<h2>Caso Prático: Automação Local de Análise de Ficheiros</h2>
+
+<p>Considera o cenário em que precisas de processar relatórios em formato de texto num servidor isolado sem acesso à rede externa. Criámos um script Python autónomo que faz a leitura de ficheiros locais e utiliza o Ollama para extrair itens de ação.</p>
+
+<p>Código do script <code>extrair_acoes.py</code>:</p>
+
+<pre><code>import json
+import urllib.request
+
+def extrair_tarefas_locais(caminho_ficheiro: str):
+    url = "http://localhost:11434/api/generate"
+    
+    with open(caminho_ficheiro, "r", encoding="utf-8") as f:
+        conteudo = f.read()
+        
+    prompt = f"Lê a ata da reunião abaixo e extrai apenas as tarefas atribuídas em formato JSON com as chaves 'responsavel' e 'tarefa':\n\n{conteudo}"
+    
+    payload = {
+        "model": "llama3.1:8b",
+        "prompt": prompt,
+        "stream": False,
+        "format": "json"
+    }
+    
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    
+    with urllib.request.urlopen(req) as response:
+        resultado = json.loads(response.read().decode("utf-8"))
+        return resultado["response"]
+
+if __name__ == "__main__":
+    # Exemplo de chamada do script
+    print("A enviar documento para o Ollama local...")
+    # resposta = extrair_tarefas_locais("ata_reuniao.txt")
+    # print(resposta)</code></pre>
+
+<h3>Resultado Esperado no Terminal:</h3>
+
+<pre><code>{
+  "tarefas": [
+    {
+      "responsavel": "Carlos Silva",
+      "tarefa": "Atualizar a documentação da API interna até sexta-feira."
+    },
+    {
+      "responsavel": "Ana Rocha",
+      "tarefa": "Validar os registos de auditoria de segurança."
+    }
+  ]
+}</code></pre>
+
+<h2>Limitações Comuns e Como Resolvê-las</h2>
+
+<p>Embora a execução local ofereça privacidade e eliminates custos, é fundamental estar ciente das restrições técnicas do hardware:</p>
+
+<ol>
+  <li><strong>Consumo Excessivo de RAM/VRAM (Out of Memory):</strong> Se tentares carregar um modelo maior do que a memória disponível, o sistema irá recorrer à memória SWAP do disco rígido, reduzindo drasticamente a velocidade de geração (podendo cair para menos de 1 token por segundo). <em>Solução:</em> Utiliza modelos quantizados a 4-bits (ex: <code>llama3.1:8b-instruct-q4_K_M</code>) ou reduz o tamanho do contexto nas configurações.</li>
+  <li><strong>Velocidade de Inferência Reduzida em CPU:</strong> Sem uma GPU com suporte para CUDA (NVIDIA) ou Metal (Apple Silicon), a geração de texto em processadores tradicionais pode ser lenta. <em>Solução:</em> Mantém os modelos em dimensões até 3B ou 7B de parâmetros.</li>
+  <li><strong>Conflito de Portas na API:</strong> O Ollama utiliza por defeito a porta <code>11434</code>. Se a porta estiver ocupada por outro processo, o servidor não iniciará. <em>Solução:</em> Podes alterar a porta de escuta definindo a variável de ambiente <code>OLLAMA_HOST=127.0.0.1:11435</code> antes de iniciar o daemon.</li>
+</ol>
+
+<h2>Conclusão</h2>
+
+<p>Correr modelos de Inteligência Artificial localmente através do Ollama transfere o controlo total da infraestrutura para o teu computador. Sem depender de subscrições de terceiros, sem limites de quota por minuto e com total garantia de confidencialidade, abres caminho para criar pipelines de automação robustos e seguros com Python e o Hermes Agent.</p>
+
+<p>O próximo passo prático é testar diferentes modelos no teu hardware, avaliar os tempos de resposta e começar a criar skills personalizadas para os teus fluxos de trabalho diários.</p>
+
+<p>Para aprofundar todos os aspetos do ecossistema de agentes e descobrir padrões avançados de automação local e em nuvem, consulta o <a href="/livro/">Guia Completo do Hermes Agent</a>, uma obra detalhada que aborda a criação de skills, a gestão de providers e a arquitetura de sistemas autónomos.</p>
+
+<h2>Fontes e leitura recomendada</h2>
+
+<ul>
+  <li><a href="https://ollama.ai" target="_blank" rel="noopener noreferrer">Página Oficial do Ollama e Documentação</a></li>
+  <li><a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener noreferrer">Documentação Oficial do Hermes Agent</a></li>
+  <li><a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">Documentação Oficial da Linguagem Python</a></li>
+</ul>
+        </div>
+        <div class="author-box">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div class="author-info">
+            <p class="author-name">Marcus <span>· Autor</span></p>
+            <p class="author-bio">Desenvolvedor independente. Escrevo sobre automação com Python, agentes de IA e ferramentas como o Hermes Agent — com exemplos práticos e foco em resultados reais.</p>
+            <p class="author-links"><a href="/sobre/#autor">Sobre o autor</a> · <a href="https://github.com/Jorgeacus" rel="noopener">GitHub</a> · <a href="mailto:marctechja@gmail.com">Contacto</a></p>
+          </div>
+        </div>
+        <div class="comments-section">
+          <h2>Comentários</h2>
+          <script src="https://giscus.app/client.js"
+                  data-repo="Jorgeacus/marctechja-blog"
+                  data-repo-id="R_kgDOTnRVjw"
+                  data-category="General"
+                  data-category-id="DIC_kwDOTnRVj84DDt4R"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="pt"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+          <noscript>Ativa o JavaScript para veres e deixares comentários.</noscript>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-widget">
+          <h3>📘 Livro do Hermes Agent</h3>
+          <p>10 partes, 42 capítulos. PDF + EPUB.</p>
+          <a href="/livro/" class="btn btn-gold">Saber Mais</a>
+        </div>
+        <div class="sidebar-widget ad-placeholder">Anúncio Google AdSense</div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="logo">Marc<span class="gold">tech</span>JA</a>
+          <p>Tecnologia, automação e IA para transformar a produtividade.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/livro/">Livro</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+            <li><a href="/politica-de-cookies/">Cookies</a></li>
+            <li><a href="/termos/">Termos</a></li>
+            <li><a href="/contactos/">Contactos</a></li>
+            <li><a href="#" id="cookie-settings" onclick="window.MarctechJACookieConsent&&window.MarctechJACookieConsent.show();return false;">Definições de cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:marctechja@gmail.com">marctechja@gmail.com</a></li>
+            <li><a href="https://github.com/Jorgeacus">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MarctechJA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/cookie-consent.js"></script>
+</body>
+</html>
